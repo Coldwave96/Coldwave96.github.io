@@ -31,31 +31,43 @@ ret2win是ROP Emporium提供的第一个ROP challenge，且和该网站提供的
 
 程序运行截图：
 
-![](/img/ret2win/ret2win1.png)
+<center>
+    <img src="/img/ret2win/ret2win1.png" width="850">
+</center>
 
 checksec：32位程序，开启了DEP，所以需要考虑创造ROP链绕过
 
-![](/img/ret2win/ret2win2.png)
+<center>
+    <img src="/img/ret2win/ret2win2.png" width="850">
+</center>
 
 #### Step 2
 
 把程序丢到hopper disassembler里，找到一个有趣的函数pwnme，显然这里存在栈溢出：
 
-![](/img/ret2win/ret2win3.png)
+<center>
+    <img src="/img/ret2win/ret2win3.png" width="850">
+</center>
 
 同时我们还发现一个很有趣的函数ret2win，通过这个函数可以直接查看flag的值：
 
-![](/img/ret2win/ret2win4.png)
+<center>
+    <img src="/img/ret2win/ret2win4.png" width="850">
+</center>
 
 #### Step 3
 
 用gdb看下这个程序，首先是main函数：
 
-![](/img/ret2win/ret2win5.png)
+<center>
+    <img src="/img/ret2win/ret2win5.png" width="850">
+</center>
 
 在pwnme函数下个断点：
 
-![](/img/ret2win/ret2win6.png)
+<center>
+    <img src="/img/ret2win/ret2win6.png" width="850">
+</center>
 
 可以看到此时栈顶指针ESP里存放的是0x80485d9，这是main函数call pwnme指令的下一条指令的地址。
 
@@ -81,13 +93,17 @@ sh.close()
 
 执行后结果：
 
-![](/img/ret2win/ret2win7.png)
+<center>
+    <img src="/img/ret2win/ret2win7.png" width="850">
+</center>
 
 #### Appendix
 
 我们把程序断在发送完payload之后，看一下此时堆栈里面的情况：
 
-![](/img/ret2win/ret2win8.png)
+<center>
+    <img src="/img/ret2win/ret2win8.png" width="850">
+</center>
 
 可以看到此时当pwnme结束之后，程序将跳转到ret2win函数。这样就完成了我们预定的栈布局，可以成功的实现对程序的控制。
 

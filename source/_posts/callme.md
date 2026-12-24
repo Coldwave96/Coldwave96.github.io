@@ -21,11 +21,15 @@ tags:
 
 程序正常运行截图：
 
-![](/img/callme/callme1.png)
+<center>
+    <img src="/img/callme/callme1.png" width="850">
+</center>
 
 checksec：32位程序，依然只开启了DEP保护
 
-![](/img/callme/callme2.png)
+<center>
+    <img src="/img/callme/callme2.png" width="850">
+</center>
 
 ### Step 2
 
@@ -33,19 +37,29 @@ checksec：32位程序，依然只开启了DEP保护
 
 可以找到有pwnme函数中fgets函数依然存在溢出漏洞，但是程序中找不到system函数，多了3个callme函数。
 
-![](/img/callme/callme3.png)
+<center>
+    <img src="/img/callme/callme3.png" width="850">
+</center>
 
 具体看了一下这三个callme函数发现都是去调用libc.so中的对应函数，所以我们去看下题目给的libcallme32.so文件中对应的3个函数具体内容：
 
-![callme_one](/img/callme/callme4.png)
+<center>
+    <img src="/img/callme/callme4.png" width="850" alt="callme_one">
+</center>
 
-![callme_two](/img/callme/callme5.png)
+<center>
+    <img src="/img/callme/callme5.png" width="850" alt="callme_two">
+</center>
 
-![callme_three](/img/callme/callme6.png)
+<center>
+    <img src="/img/callme/callme6.png" width="850" alt="callme_three">
+</center>
 
 结合题目给的提示：
 
-![](/img/callme/callme7.png)
+<center>
+    <img src="/img/callme/callme7.png" width="850">
+</center>
 
 所以我们需要控制程序依次调用callme_one，callme_two，callme_three三个函数，且每次传入的参数均为1，2，3。
 
@@ -57,7 +71,9 @@ checksec：32位程序，依然只开启了DEP保护
 
 我们输入了3个参数，所以我们需要3个pop指令+ret指令，找一下程序中这样的段：
 
-![](/img/callme/callme8.png)
+<center>
+    <img src="/img/callme/callme8.png" width="850">
+</center>
 
 0x080488a9这个地址的指令是满足条件的，所以我们就可以覆盖fgets函数返回地址调用callme_one函数，然后覆盖调用callme_one函数后的返回地址为我们找到的pop+pop+pop+ret指令保持堆栈平衡。
 
@@ -97,7 +113,9 @@ checksec：32位程序，依然只开启了DEP保护
 
 脚本运行成功截图：
 
-![](/img/callme/callme9.png)
+<center>
+    <img src="/img/callme/callme9.png" width="850">
+</center>
 
 ## callme
 
@@ -118,7 +136,9 @@ checksec：32位程序，依然只开启了DEP保护
 
 通过ROPgadget找到0x401ab0的位置有满足条件的结构：
 
-![](/img/callme/callme10.png)
+<center>
+    <img src="/img/callme/callme10.png" width="850">
+</center>
 
 于是每次调用函数的套娃型payload的结构就变成了：payload = rop_addr + 参数1 + 参数2 + 参数3 + func_addr
 
@@ -154,4 +174,6 @@ checksec：32位程序，依然只开启了DEP保护
 
 脚本运行成功截图：
 
-![](/img/callme/callme11.png)
+<center>
+    <img src="/img/callme/callme11.png" width="850">
+</center>

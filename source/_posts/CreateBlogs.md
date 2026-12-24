@@ -22,21 +22,33 @@ tags:
 
 &#160; &#160; &#160; &#160;首先新建一仓库，注意仓库的名字一定要为[Owner].github.io，这样才可以通过https://[Owner].github.io访问我们创建的Github Pages。
 
-![](/img/CreateBlogs/CreateBlogs1.png)
+<center>
+    <img src="/img/CreateBlogs/CreateBlogs1.png" width="850">
+</center>
 
-![](/img/CreateBlogs/CreateBlogs2.png)
+<center>
+    <img src="/img/CreateBlogs/CreateBlogs2.png" width="850">
+</center>
 
 ### 2.2 任意选择一个主题
 
 &#160; &#160; &#160; &#160;对新建的仓库选择settings，然后将设置页面拉倒最底下，找到GitHub Pages部分，任意选择一个主题即可。
 
-![](/img/CreateBlogs/CreateBlogs3.png)
+<center>
+    <img src="/img/CreateBlogs/CreateBlogs3.png" width="850">
+</center>
 
-![](/img/CreateBlogs/CreateBlogs4.png)
+<center>
+    <img src="/img/CreateBlogs/CreateBlogs4.png" width="850">
+</center>
 
-![](/img/CreateBlogs/CreateBlogs5.png)
+<center>
+    <img src="/img/CreateBlogs/CreateBlogs5.png" width="850">
+</center>
 
-![](/img/CreateBlogs/CreateBlogs6.png)
+<center>
+    <img src="/img/CreateBlogs/CreateBlogs6.png" width="850">
+</center>
 
 &#160; &#160; &#160; &#160;这样就完成了Github Pages的设置，访问我们的博客主页https://[Owner].github.io，就可以看到暂时搭建好的主页模版。
 
@@ -52,7 +64,9 @@ tags:
 
 &#160; &#160; &#160; &#160;下面是最关键的一步了，就是安装Hexo。创建一个用来存放Hexo组件的目录，例如D:\Blogs，进入该目录，右键选择Git Bash here。
 
-![](/img/CreateBlogs/CreateBlogs7.png)
+<center>
+    <img src="/img/CreateBlogs/CreateBlogs7.png" width="850">
+</center>
 
 &#160; &#160; &#160; &#160;然后使用npm安装hexo客户端：
 
@@ -80,7 +94,9 @@ $ hexo h
 
 &#160; &#160; &#160; &#160;打开本地博客目录下的_config.yml文件，最下面找到Deployment模块，将标记的部分替换成自己的[Owner]即可：
 
-![](/img/CreateBlogs/CreateBlogs8.png)
+<center>
+    <img src="/img/CreateBlogs/CreateBlogs8.png" width="850">
+</center>
 
 &#160; &#160; &#160; &#160;使用hexo s在本地4000端口开启服务，浏览器访问http://127.0.0.1:4000 即可看到我们的博客首页：
 

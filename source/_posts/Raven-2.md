@@ -18,11 +18,15 @@ tags:
 
 寻找靶机地址：
 
-![](/img/Raven-2/Raven-2-1.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-1.png" width="850">
+</center>
 
 扫描开放的端口和服务：
 
-![](/img/Raven-2/Raven-2-2.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-2.png" width="850">
+</center>
 
 可以看到端口和服务与Raven 1一致。
 
@@ -32,21 +36,29 @@ tags:
 
 首先进行了目录爆破，然后去一个一个的访问界面寻找信息，果然找到一个有趣的文件夹：
 
-![](/img/Raven-2/Raven-2-3.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-3.png" width="850">
+</center>
 
 在PATH文件里不仅找到了网站的实际地址，还找到了第一个flag：
 
-![](/img/Raven-2/Raven-2-4.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-4.png" width="850">
+</center>
 
 看来这个文件夹里有重要的线索，仔细看了下，其他文件都指向PHPMailer。这时突然想起在Raven 1靶机里发现的那封奇怪的邮件和奇怪的code片段，基本确定Raven 2靶机的突破口就在这里了。
 
 打开SECURITY.MD文件：
 
-![](/img/Raven-2/Raven-2-5.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-5.png" width="850">
+</center>
 
 这是连利用哪个漏洞都告诉我们了，结合在VERSION中找到的版本号：
 
-![](/img/Raven-2/Raven-2-6.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-6.png" width="850">
+</center>
 
 所以就锁定了[CVE-2016-10033](https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-10033)，还是最危险的远程代码执行漏洞。
 
@@ -56,33 +68,47 @@ tags:
 
 找一下利用的EXP：
 
-![](/img/Raven-2/Raven-2-7.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-7.png" width="850">
+</center>
 
 在Raven 1靶机提权的时候我们用的就是Python实现的，所以这里也选择Python版本的EXP。
 
 我们看一下这个EXP，然后针对本次环境需要修改的参数：target即目标地址，反弹回本机的地址以及Webshell上传的地址（P.S.backdoor的文件名一定要修改，否则无法攻击成功）
 
-![](/img/Raven-2/Raven-2-8.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-8.png" width="850">
+</center>
 
 改好之后运行脚本，然后监听本机4444端口，访问Webshell触发shell反弹：
 
-![](/img/Raven-2/Raven-2-9.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-9.png" width="850">
+</center>
 
 得到反弹的shell之后利用Python转换成交互式shell，看下文件夹，发现shell.php确实是成功上传了，但是没有找到backdoor.php，具体原因也不太清楚。
 
-![](/img/Raven-2/Raven-2-10.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-10.png" width="850">
+</center>
 
 然后找一下有没有flag：`find / -name "flag*”`
 
-![](/img/Raven-2/Raven-2-11.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-11.png" width="850">
+</center>
 
 找到flag2.txt：
 
-![](/img/Raven-2/Raven-2-12.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-12.png" width="850">
+</center>
 
 然后是flag3.png文件：
 
-![](/img/Raven-2/Raven-2-13.png)
+<center>
+    <img src="/img/Raven-2/Raven-2-13.png" width="850">
+</center>
 
 ## Step 4
 

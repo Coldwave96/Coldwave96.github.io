@@ -15,15 +15,21 @@ tags:
 
 打开后就是一个某公司网站:
 
-![](/img/NestCTF3/NestCTF3-1.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-1.png" width="850">
+</center>
 
 只有一个管理平台可以点击，之后进入用户管理平台：
 
-![](/img/NestCTF3/NestCTF3-2.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-2.png" width="850">
+</center>
 
 点击跳转到测试页发现一段源码如下图所示：
 
-![](/img/NestCTF3/NestCTF3-3.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-3.png" width="850">
+</center>
 
 看过源码再结合题目名字weak，很显然就是一个php弱等于的问题：php中有两种比较的符号 == 与 === ，=== 在进行比较的时候，会先判断两种字符串的类型是否相等，再比较== 在进行比较的时候，会先将字符串类型转化成相同，再比较, 如果遇到了0e\d+这种字符串，就会将这种字符串解析为科学计数法。"0e132456789" == "0e7124511451155"中 2 个数的值都是 0 因而就相等了。如果不满足0e\d+这种模式就不会相等。
 
@@ -53,13 +59,17 @@ tags:
 
 通过上面的表，用户名输入UYXFLOI，密码输入571579406，就可以获得flag。
 
-![](/img/NestCTF3/NestCTF3-4.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-4.png" width="850">
+</center>
 
 ## md5_brute
 
 打开之后一步一步跟着文本的指导，就可以得到flag。
 
-![](/img/NestCTF3/NestCTF3-5.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-5.png" width="850">
+</center>
 
 ## help
 
@@ -67,11 +77,15 @@ tags:
 
 在首页查看源代码，在最底部找到这样的提示：
 
-![](/img/NestCTF3/NestCTF3-6.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-6.png" width="850">
+</center>
 
 所以提交file=../../flag即可获得flag。
 
-![](/img/NestCTF3/NestCTF3-7.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-7.png" width="850">
+</center>
 
 ## word
 
@@ -85,7 +99,9 @@ tags:
 
 还是熟悉的某公司网站，搜索框随便输个数字，得到这样一个页面：
 
-![](/img/NestCTF3/NestCTF3-8.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-8.png" width="850">
+</center>
 
 再看一下网址：http://120.55.43.255:11777/search.php?id=1，id参数必然存在注入漏洞。下面的方法随便手工注入或者sqlmap都可以轻松的搞定。
 
@@ -109,11 +125,15 @@ ir_v_ay}tytefs!'_o_lyese_ta!a_ashgeSvsoi{AyeylsEs!
 
 emmmmm，最无语的题。打开就是个登陆界面，查看源码发现最后由这样的提示：
 
-![](/img/NestCTF3/NestCTF3-9.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-9.png" width="850">
+</center>
 
 所以怎么办呢，caixukun/19980802登陆就可以获得flag：
 
-![](/img/NestCTF3/NestCTF3-10.png)
+<center>
+    <img src="/img/NestCTF3/NestCTF3-10.png" width="850">
+</center>
 
 emmmmm，除了无语还是无语……
 

@@ -134,4 +134,6 @@ int main()
 
 下面的图可以很好的理解和总结这些概念之间的关系：
 
-![](/img/concepts.jpg)
+<center>
+    <img src="/img/concepts.jpg" width="850">
+</center>

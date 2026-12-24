@@ -12,13 +12,17 @@ tags:
 
 首先尝试运行程序，发现没有任何回显：
 
-![](/img/Guess/Guess1.png)
+<center>
+    <img src="/img/Guess/Guess1.png" width="850">
+</center>
 
 <!-- more -->
 
 checksec一下：
 
-![](/img/Guess/Guess2.png)
+<center>
+    <img src="/img/Guess/Guess2.png" width="850">
+</center>
 
 开启了DEP，栈上不可执行。
 
@@ -26,47 +30,67 @@ checksec一下：
 
 将程序丢到IDA中，首先是main函数：
 
-![](/img/Guess/Guess3.png)
+<center>
+    <img src="/img/Guess/Guess3.png" width="850">
+</center>
 
 这很明显是一个socket服务器端的代码，监听的端口是0x270f即9999。nc上去看一下：
 
-![](/img/Guess/Guess4.png)
+<center>
+    <img src="/img/Guess/Guess4.png" width="850">
+</center>
 
 再回到程序中去看下处理函数handle()：
 
-![](/img/Guess/Guess5.png)
+<center>
+    <img src="/img/Guess/Guess5.png" width="850">
+</center>
 
 首先有一个alarm定时函数超时退出，会影响动态调试，可以把这个函数用NOP patch掉。后面接收的输入长度和申明的变量长度一致，不存在溢出。
 
 接着是rtrim()函数：
 
-![](/img/Guess/Guess6.png)
+<center>
+    <img src="/img/Guess/Guess6.png" width="850">
+</center>
 
 这个函数把输入的字符串下标为奇数位的位置清０，但是gdb attach上去看了一下发现并没有改变。
 
 根据逆向的伪代码发现是通过fork创建子程序而不是多线程，所以需要找一下具体子程序的进程号：
 
-![](/img/Guess/Guess7.png)
+<center>
+    <img src="/img/Guess/Guess7.png" width="850">
+</center>
 
 152是父进程的进程号，`nc 127.0.0.1 9999`之后程序会fork一个子进程，进程号为155。接下来`gdb attach 155`看下子进程的堆栈信息：
 
-![](/img/Guess/Guess8.png)
+<center>
+    <img src="/img/Guess/Guess8.png" width="850">
+</center>
 
 在连接的程序界面输入100个‘1’跳过第一段输入字符长度的检测：
 
-![](/img/Guess/Guess9.png)
+<center>
+    <img src="/img/Guess/Guess9.png" width="850">
+</center>
 
 在执行rtrim()函数之前的位置下个断点：
 
-![](/img/Guess/Guess10.png)
+<center>
+    <img src="/img/Guess/Guess10.png" width="850">
+</center>
 
 再在执行完rtrim()函数后下个断点：
 
-![](/img/Guess/Guess11.png)
+<center>
+    <img src="/img/Guess/Guess11.png" width="850">
+</center>
 
 发现输入的字符串并没有改变……那就跳过不管了。最后调用了is_flag_correct()函数：
 
-![](/img/Guess/Guess12.png)
+<center>
+    <img src="/img/Guess/Guess12.png" width="850">
+</center>
 
 该函数首先检测输入的字符串长度是不是100，输入存放在flag_hex。然后将0x401100位置的数据复制到bin_by_hex，0x401100位置的数据除了0-9以及大小写ABCDEF之外都是0xFF。接着将FAKE{9b355e394d2070ebd0df195d8b234509cc29272bc412}赋给flag（当然这是假的flag）。
 
@@ -104,7 +128,9 @@ sh.close()
 
 运行结果如下图所示：
 
-![](/img/Guess/Guess13.png)
+<center>
+    <img src="/img/Guess/Guess13.png" width="850">
+</center>
 
 可见我们成功的将given_flag设置为了真正的flag，通过了检测。下一步就是要尝试一个一个的爆破，获取正确的flag：
 
@@ -145,4 +171,6 @@ sh.close()
 
 脚本运行结果：
 
-![](/img/Guess/Guess14.png)
+<center>
+    <img src="/img/Guess/Guess14.png" width="850">
+</center>

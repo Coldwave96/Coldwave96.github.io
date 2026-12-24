@@ -19,11 +19,15 @@ Add是MIPS架构的一道入门级别的栈溢出题，MIPS架构是一种采取
 
 checksec发现是MIPS架构的32位程序：
 
-![](/img/Add/Add1.png)
+<center>
+    <img src="/img/Add/Add1.png" width="850">
+</center>
 
 连接到服务器端看下程序运行逻辑：
 
-![](/img/Add/Add2.png)
+<center>
+    <img src="/img/Add/Add2.png" width="850">
+</center>
 
 看起来是个简单的加法计算器。
 
@@ -31,17 +35,25 @@ checksec发现是MIPS架构的32位程序：
 
 Ghidra反编译看下main函数的代码：
 
-![](/img/Add/Add3.png)
+<center>
+    <img src="/img/Add/Add3.png" width="850">
+</center>
 
-![](/img/Add/Add4.png)
+<center>
+    <img src="/img/Add/Add4.png" width="850">
+</center>
 
 结合retdec反编译的C代码：
 
-![](/img/Add/Add5.png)
+<center>
+    <img src="/img/Add/Add5.png" width="850">
+</center>
 
 在LAB_00400b18中有这样一个片段：
 
-![](/img/Add/Add6.png)
+<center>
+    <img src="/img/Add/Add6.png" width="850">
+</center>
 
 根据main函数的代码发现buf放的是输入内容，而程序接受输入的时候是遇到\n才停止，所以存在输入过长导致栈溢出的问题。
 
@@ -59,7 +71,9 @@ Ghidra反编译看下main函数的代码：
 
 利用msfvenom生成payload：
 
-![](/img/Add/Add7.png)
+<center>
+    <img src="/img/Add/Add7.png" width="850">
+</center>
 
 ## Step 4
 
@@ -97,4 +111,6 @@ sh.close()
 
 脚本运行结果：
 
-![](/img/Add/Add8.png)
+<center>
+    <img src="/img/Add/Add8.png" width="850">
+</center>

@@ -19,11 +19,15 @@ tags:
 
 程序运行图为：
 
-![](/img/XMAN-level2-x64/XMAN1.png)
+<center>
+    <img src="/img/XMAN-level2-x64/XMAN1.png" width="850">
+</center>
 
 然后还是要checksec一下：64位的程序，这次开启了NX保护，这是锁了内存页的执行权限，将禁止栈上的shellcode直接在栈内运行。
 
-![](/img/XMAN-level2-x64/XMAN2.png)
+<center>
+    <img src="/img/XMAN-level2-x64/XMAN2.png" width="850">
+</center>
 
 ## Step 2
 
@@ -39,11 +43,15 @@ tags:
 
 x64:
 
-![](/img/XMAN-level2-x64/XMAN3.png)
+<center>
+    <img src="/img/XMAN-level2-x64/XMAN3.png" width="850">
+</center>
 
 x86：
 
-![](/img/XMAN-level2-x64/XMAN4.png)
+<center>
+    <img src="/img/XMAN-level2-x64/XMAN4.png" width="850">
+</center>
 
 可见在x64中system函数的参数是通过edi这个寄存器传入的，所以我们的思路变成覆盖edi的值。加上刚开始chesec时发现NX保护是开启的，那么我们自然而然的想到ROP链。
 
@@ -55,13 +63,17 @@ x86：
 
 而pop edi；ret语句的地址可以通过ROPgadget去找：
 
-![](/img/XMAN-level2-x64/XMAN5.png)
+<center>
+    <img src="/img/XMAN-level2-x64/XMAN5.png" width="850">
+</center>
 
 由于本次的程序没有开启内存地址随机化，所以找到的地址是可以直接写在EXP代码中的。
 
 下面具体的解释一下针对这个程序构建的EXP思路，示意图如下所示：
 
-![](/img/XMAN-level2-x64/XMAN6.png)
+<center>
+    <img src="/img/XMAN-level2-x64/XMAN6.png" width="850">
+</center>
 
 最左边是我们理想中布局好的栈帧分布，上方是高地址，下方是低地址，所以栈是向下“生长”的。
 
@@ -93,4 +105,6 @@ sh.close()
 
 运行结果如下图：
 
-![](/img/XMAN-level2-x64/XMAN7.png)
+<center>
+    <img src="/img/XMAN-level2-x64/XMAN7.png" width="850">
+</center>

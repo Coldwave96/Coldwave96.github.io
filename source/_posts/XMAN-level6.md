@@ -19,47 +19,65 @@ tags:
 
 废话不多说直接上手，程序运行图：
 
-![](/img/XMAN-level6/XMAN1.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN1.png" width="850">
+</center>
 
 checksec：32位程序，依然只有DEP保护，但这是堆溢出的题目，栈上的保护只有部分有参考意义
 
-![](/img/XMAN-level6/XMAN2.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN2.png" width="850">
+</center>
 
 ## Step 2
 
 把程序丢到hopper中，看一下主函数：
 
-![](/img/XMAN-level6/XMAN3.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN3.png" width="850">
+</center>
 
 首先是我们看到的程序界面：
 
-![](/img/XMAN-level6/XMAN4.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN4.png" width="850">
+</center>
 
 然后会对输入的参数进行范围判断，不在范围内的将返回’Invalid!’，在范围内的将跳转到相应的功能函数。下面我们稍稍分析各个功能函数，首先是List Note：
 
-![](/img/XMAN-level6/XMAN5.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN5.png" width="850">
+</center>
 
 这个函数就是先判断目前有没有note，没有返回 "You need to create some new notes first.”，有的话就遍历列出所有的note。
 
 接着是New Note：
 
-![](/img/XMAN-level6/XMAN6.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN6.png" width="850">
+</center>
 
 在函数中发现申请的chunk大小是至少是0x80，所以属于smallbin。
 
 接着是Edit Note：
 
-![](/img/XMAN-level6/XMAN7.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN7.png" width="850">
+</center>
 
 在New Note和Edit Note功能中都是通过sub_8048670函数实现读取字符串的：
 
-![](/img/XMAN-level6/XMAN8.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN8.png" width="850">
+</center>
 
 但是这个函数只是读取输入的字符串，并没有在输入的字符串后面加上’\x00’，那么这里是一个可以利用的漏洞。
 
 最后看一下Delete Note：
 
-![](/img/XMAN-level6/XMAN9.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN9.png" width="850">
+</center>
 
 可以看出来，这个函数在free之前仅仅检查了Note number的范围是否合法，既没有检查对应的Note到底存在不存在，free之后也没有将note对应的指针清空，所以这里存在典型的Double Free漏洞和Use After Free漏洞。
 
@@ -73,7 +91,9 @@ Double Free漏洞可以实现修改任意位置的任意值，所以需要找到
 
 首先申请两个note，编号0和1，根据内存机制分配chunk0。这时我们释放编号为0的note，chunk0根据规则首先会进入unsorted bin中。然后再次申请一个note，根据unsorted bin的LIFO策略，分配给我们的是编号为0的note对应的chunk空间。这个chunk的结构此时应该是这样的：
 
-![](/img/XMAN-level6/XMAN10.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN10.png" width="850">
+</center>
 
 整个绿色部分都是目前的note的用户数据部分，所以当我们输出这个note的时候其实note0的bk指针就被泄露出来了。
 
@@ -101,11 +121,15 @@ linux中使用free函数释放堆空间的时候，不大于max_fast的chunk被�
 
 或者直接到libc文件中找main_arena的地址，如下图所示：
 
-![](/img/XMAN-level6/XMAN11.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN11.png" width="850">
+</center>
 
 至于为什么这个是main_arena的地址，可以对比malloc.c源代码看一下：
 
-![](/img/XMAN-level6/XMAN12.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN12.png" width="850">
+</center>
 
 泄露heap地址的方法一样，首先需要申请4个note0，1，2，3，然后释放不相邻的note0和note2（防止被合并），这样被释放的两个chunk会在smallbin中形成双向链表。
 
@@ -152,15 +176,21 @@ Free chunk1的时候，前一块构造的fake chunk处于空闲状态，所以�
 
 具体怎么覆盖就涉及到本题中具体的数据结构。首先整个结构体如下图所示：
 
-![](/img/XMAN-level6/XMAN13.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN13.png" width="850">
+</center>
 
 左边是整体结构，右边是每个Note的结构，所以当我们伪造了fake chunk之后，堆结构是这样的：
 
-![](/img/XMAN-level6/XMAN14.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN14.png" width="850">
+</center>
 
 当我们unlink之后，堆又变了样：
 
-![](/img/XMAN-level6/XMAN15.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN15.png" width="850">
+</center>
 
 所以在构造payload覆盖P的时候需要注意所覆盖区域原本的意义，否则无法getshell。另外还需要注意填充的时候新构造的chunk要和原来的大小一样，否则会调用realloc导致报错。
 
@@ -271,7 +301,9 @@ sh.close()
 
 脚本运行结果截图：
 
-![](/img/XMAN-level6/XMAN16.png)
+<center>
+    <img src="/img/XMAN-level6/XMAN16.png" width="850">
+</center>
 
 ## PS
 

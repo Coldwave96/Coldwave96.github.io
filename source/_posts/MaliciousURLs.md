@@ -24,13 +24,17 @@ tags:
 
 通过探针抓取到的数据会被解析成应用层json格式数据，通过分类处理不同method剥离出URI/URL作为待处理数据（P.S.对于GET数据直接将URI/URL作为分析对象，对于POST请求将URI/URL后面拼接上body中的数据字段作为分析对象）。
 
-![](/img/MaliciousURLs/MaliciousURLs1.png)
+<center>
+    <img src="/img/MaliciousURLs/MaliciousURLs1.png" width="850">
+</center>
 
 ## 数据预处理及建模
 
 处理对象为分离后的URI/URL，如下图所示：
 
-![](/img/MaliciousURLs/MaliciousURLs2.png)
+<center>
+    <img src="/img/MaliciousURLs/MaliciousURLs2.png" width="850">
+</center>
 
 然后读取数据，并给黑白样本打上标签，切割文本，将文本数据转化为矩阵向量，通过TF-IDF方法提取特征，训练模型采取逻辑回归算法实现。
 
@@ -83,7 +87,9 @@ def get_ngrams(self, query):
 
 预测的数据格式为：
 
-![](/img/MaliciousURLs/MaliciousURLs3.png)
+<center>
+    <img src="/img/MaliciousURLs/MaliciousURLs3.png" width="850">
+</center>
 
 预测通过`predict(self, newQueries)`方法实现：
 
@@ -103,7 +109,9 @@ def predict(self, newQueries):
 
 预测的结果保存为json格式方便推回给大数据平台处理：
 
-![](/img/MaliciousURLs/MaliciousURLs4.png)
+<center>
+    <img src="/img/MaliciousURLs/MaliciousURLs4.png" width="850">
+</center>
 
 ## 产品化工作
 

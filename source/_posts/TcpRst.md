@@ -102,7 +102,9 @@ sockfd = socket(PF_PACKET, SOCK_RAW, htons(ETH_P_IP/ETH_P_ARP/ETH_P_ALL))
 
 包构造的原理图如下图所示：
 
-![](/img/TcpRst/TcpRst1.png)
+<center>
+    <img src="/img/TcpRst/TcpRst1.png" width="850">
+</center>
 
 ### 3.2	实现
 

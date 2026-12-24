@@ -11,7 +11,9 @@ tags:
 
 元旦这两天闲来无事玩了下[Postman](https://www.hackthebox.eu/home/machines/profile/215)这台靶机，这是一台有很多坑的机器，不过总体难度不高。
 
-![](/img/Postman/Postman1.png)
+<center>
+    <img src="/img/Postman/Postman1.png" width="850">
+</center>
 
 <!-- more -->
 
@@ -19,7 +21,9 @@ tags:
 
 第一步还是常规的Nmap扫描：
 
-![](/img/Postman/Postman2.png)
+<center>
+    <img src="/img/Postman/Postman2.png" width="850">
+</center>
 
 可以看到靶机开放了22，80和10000三个端口。22端口的ssh服务和80端口的web服务平淡无奇，简单看了下就略过了。
 
@@ -29,25 +33,35 @@ tags:
 
 没办法，只能全端口重新扫描一下，看看有没有什么遗漏：
 
-![](/img/Postman/Postman3.png)
+<center>
+    <img src="/img/Postman/Postman3.png" width="850">
+</center>
 
 果然6379端口隐藏了一个redis 4.0.9服务。找一下这个服务有没有什么可以利用的地方：
 
-![](/img/Postman/Postman4.png)
+<center>
+    <img src="/img/Postman/Postman4.png" width="850">
+</center>
 
 果然redis 4.x/5.x版本也存在远程命令执行漏洞，但是这个脚本并不能使用。在不懈搜寻之下，找到了一些有用的东西：[https://github.com/Avinash-acid/Redis-Server-Exploit](https://github.com/Avinash-acid/Redis-Server-Exploit)。
 
 这是[redis未授权访问的漏洞](https://xz.aliyun.com/t/4051)，通过该漏洞可以向靶机里写入ssh秘钥，然后通过ssh连接到靶机。
 
-![](/img/Postman/Postman5.png)
+<center>
+    <img src="/img/Postman/Postman5.png" width="850">
+</center>
 
 这样我们便通过ssh以redis这个低权限账号登录。登录之后找了许多文件夹：
 
-![](/img/Postman/Postman6.png)
+<center>
+    <img src="/img/Postman/Postman6.png" width="850">
+</center>
 
 在.bash_history文件中发现了Matt用户以及id_rsa.bak文件，找一下这个文件在哪里：
 
-![](/img/Postman/Postman7.png)
+<center>
+    <img src="/img/Postman/Postman7.png" width="850">
+</center>
 
 猜测这是Matt用户的ssh登录凭证，同样使用john爆破密码，具体操作参考[Traverxec](https://coldwave96.github.io/2019/12/17/Traverxec/)，最终可以得到密码。
 

@@ -15,17 +15,23 @@ tags:
 
 打开链接下载得到一个udf.so文件，搜索了一下这是个mysql的插件。首先查看mysql插件的存放位置：
 
-![](/img/JarvisOJ-WEB-2/WEB1.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB1.png" width="850">
+</center>
 
 然后把下载的文件放到这个目录下面，按照题目提示的help_me()函数一步一步探寻即可找到flag：
 
-![](/img/JarvisOJ-WEB-2/WEB2.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB2.png" width="850">
+</center>
 
 ## Simple Injection
 
 打开是一个登录界面，burp抓包使用sqlmap跑出来username存在注入漏洞，不过由于过滤了空格所以需要加参数—tamper=space2comment
 
-![](/img/JarvisOJ-WEB-2/WEB3.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB3.png" width="850">
+</center>
 
 最后得到password的值为334cfb59c9d74849801d5acdcfdaadc3。
 
@@ -37,15 +43,21 @@ tags:
 
 打开是一个网站，submit和view界面分别可以上传图片和查看图片：
 
-![](/img/JarvisOJ-WEB-2/WEB4.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB4.png" width="850">
+</center>
 
-![](/img/JarvisOJ-WEB-2/WEB5.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB5.png" width="850">
+</center>
 
 上传图片有验证，修改上传文件后缀和抓包更改content-type都不行。猜测验证机制在后台并且会检测文件头，那只能选择一句话图片马了。上传之后会返回图片ID，在view界面输入id和type可以看到自己的图片。
 
 但是这并没有什么用啊，没法执行。查看主页url发现一个很有趣的参数page，猜测这个参数存在文件包含漏洞。尝试了一下，提示里有信息：
 
-![](/img/JarvisOJ-WEB-2/WEB6.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB6.png" width="850">
+</center>
 
 系统会给文件自动添加一个.php的后缀，尝试%00截断，没有回显。应该是存在截断漏洞，但是被某种方法防护了。猜测是后台过滤了一些东西，找了些提示：
 
@@ -55,25 +67,37 @@ tags:
 
 换了一个小马，重新制作图片马，重新上传加首页包含：
 
-![](/img/JarvisOJ-WEB-2/WEB7.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB7.png" width="850">
+</center>
 
 ## Babyphp
 
 打开是一个网站，在About界面提到了GIT，通过[weakfilescan](https://github.com/ring04h/weakfilescan)扫到了config文件：
 
-![](/img/JarvisOJ-WEB-2/WEB8.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB8.png" width="850">
+</center>
 
-![](/img/JarvisOJ-WEB-2/WEB9.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB9.png" width="850">
+</center>
 
 猜测存在git泄露，通过[GitHack](https://github.com/lijiejie/GitHack)得到网站源代码：
 
-![](/img/JarvisOJ-WEB-2/WEB10.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB10.png" width="850">
+</center>
 
-![](/img/JarvisOJ-WEB-2/WEB11.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB11.png" width="850">
+</center>
 
 在index.php源代码中发现漏洞：
 
-![](/img/JarvisOJ-WEB-2/WEB12.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB12.png" width="850">
+</center>
 
 assert函数解释：
 
@@ -81,13 +105,17 @@ assert(mixed $assertion [, Throwable $exception])
 
 assert()会检查指定的assertion并在结果为FALSE时采取适当的行动.就是说如果assertion是字符串，它将会被assert()当做PHP代码来执行。所以构造payload：`page='.system("cat templates/flag.php").'`
 
-![](/img/JarvisOJ-WEB-2/WEB13.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB13.png" width="850">
+</center>
 
 ## Inject
 
 根据题目的提示寻找源码，扫到index.php～文件，查看页面源代码：
 
-![](/img/JarvisOJ-WEB-2/WEB14.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB14.png" width="850">
+</center>
 
 关于该段源代码的详细分析，推荐参考这篇[Blog](https://blog.csdn.net/qq_42939527/article/details/100129254)。
 
@@ -97,23 +125,33 @@ assert()会检查指定的assertion并在结果为FALSE时采取适当的行动.
 
 打开链接只是一个登录框，试了半天的注入，折腾很久毫无收获，查看源码,有个奇怪的app.js：
 
-![](/img/JarvisOJ-WEB-2/WEB15.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB15.png" width="850">
+</center>
 
 格式化一下javascript脚本：
 
-![](/img/JarvisOJ-WEB-2/WEB16.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB16.png" width="850">
+</center>
 
 输入的密码应该是被以POST方式发送出去了，于是在源代码中找下post，看下能不能发现什么线索：
 
-![](/img/JarvisOJ-WEB-2/WEB17.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB17.png" width="850">
+</center>
 
 在这段代码上方不远处找到一个有趣的函数：
 
-![](/img/JarvisOJ-WEB-2/WEB18.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB18.png" width="850">
+</center>
 
 把value部分提出来看下：
 
-![](/img/JarvisOJ-WEB-2/WEB19.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB19.png" width="850">
+</center>
 
 貌似是个方程组，解一下得到25个解：
 
@@ -132,7 +170,9 @@ print flag
 
 打开页面后是源代码：
 
-![](/img/JarvisOJ-WEB-2/WEB20.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB20.png" width="850">
+</center>
 
 仔细阅读代码，加上题目提示的phpinfo.php界面看到的phpinfo信息，发现是php的seesion的反序列化问题。具体的问题分析可以看[这里]( https://blog.csdn.net/wy_97/article/details/78430690)。
 
@@ -182,7 +222,9 @@ echo(serialize(new OowoO()));
 
 首先看到的是一把菜刀：
 
-![](/img/JarvisOJ-WEB-2/WEB21.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB21.png" width="850">
+</center>
 
 点击管理员登录提示`you are not admin!`
 
@@ -192,7 +234,9 @@ echo(serialize(new OowoO()));
 
 再看了一下管理员界面源码：
 
-![](/img/JarvisOJ-WEB-2/WEB22.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-2/WEB22.png" width="850">
+</center>
 
 尝试了加X-Forwarded-For头部，发现并没什么用。
 

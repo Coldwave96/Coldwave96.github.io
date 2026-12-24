@@ -48,7 +48,9 @@ tags:
 
 这类「可直接复制的句式」比定义本身更有用：定义帮你判断，句式帮你把需求说准。
 
-![VibeGlossary 词条页：怎么对 AI 说](/img/VibeGlossary/vibeglossary-term.png)
+<center>
+    <img src="/img/VibeGlossary/vibeglossary-term.png" width="850" alt="VibeGlossary 词条页：怎么对 AI 说">
+</center>
 
 ## 不止是文字：图解与三个图鉴
 
@@ -114,4 +116,6 @@ node tools/lookup.js "幂等"  # 用 CLI 自检检索是否命中
 
 下图是站点首页：左侧分类导航与学习进度，顶部分组搜索（`Ctrl/Cmd + K` 或 `/`），中间「今日一词」。如果你也在用 AI 写代码，欢迎从查第一个词开始。
 
-![VibeGlossary 首页](/img/VibeGlossary/vibeglossary-home.png)
+<center>
+    <img src="/img/VibeGlossary/vibeglossary-home.png" width="850" alt="VibeGlossary 首页">
+</center>

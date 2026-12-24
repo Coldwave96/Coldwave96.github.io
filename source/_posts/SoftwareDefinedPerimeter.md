@@ -26,7 +26,9 @@ tags:
 
 ## 测试拓扑
 
-![测试拓扑图](/img/SDP/SDP1.png)
+<center>
+    <img src="/img/SDP/SDP1.png" width="850" alt="测试拓扑图">
+</center>
 
 ## 方案简述
 
@@ -38,7 +40,9 @@ tags:
 
 网络拓扑比较简单，就不赘述搭建过程，进入正题。在内网Web服务器上搭建HTTP网站，关于如何在Winserver 2008 R2上搭建网站也很简单就直接跳过。现在我们搭建好的网站是这样的：
 
-![](/img/SDP/SDP2.png)
+<center>
+    <img src="/img/SDP/SDP2.png" width="850">
+</center>
 
 ### Step 2
 
@@ -69,7 +73,9 @@ cache_peer 192.168.88.10 parent 80 0 no-query no_digest originserver
 
 通过`sudo grep KEY /home/User/.fwknoprc`命令即可获取Key。
 
-![](/img/SDP/SDP3.png)
+<center>
+    <img src="/img/SDP/SDP3.png" width="850">
+</center>
 
 ### Step 4
 
@@ -108,11 +114,15 @@ sudo iptables -I INPUT 1 -i ens33 -p tcp --dport 80 -m conntrack --ctstate ESTAB
 
 此时所有地址都无法访问边界服务器的HTTP服务，nmap扫描的结果如下：
 
-![](/img/SDP/SDP4.png)
+<center>
+    <img src="/img/SDP/SDP4.png" width="850">
+</center>
 
 而当我们在client上执行`sudo fwknop -n 10.0.0.11`命令发送单包认证后，会发现此时80端口已经对client开放（如果不做任何操作30s后会自动关闭，更多配置在服务端的fwknop配置文件中）：
 
-![](/img/SDP/SDP5.png)
+<center>
+    <img src="/img/SDP/SDP5.png" width="850">
+</center>
 
 这个时候client就可以访问到搭建在内网的HTTP服务了。
 

@@ -18,13 +18,17 @@ tags:
 
 首先运行程序：
 
-![](/img/Hacknote/Hacknote1.png)
+<center>
+    <img src="/img/Hacknote/Hacknote1.png" width="850">
+</center>
 
 看起来是一个日记本程序，可以添加、删除、打印日记，标准的堆溢出题目。
 
 checksec：
 
-![](/img/Hacknote/Hacknote2.png)
+<center>
+    <img src="/img/Hacknote/Hacknote2.png" width="850">
+</center>
 
 32位程序，栈上的保护还是比较齐全的。
 
@@ -32,37 +36,51 @@ checksec：
 
 将程序丢到hopper中，首先看一下主函数：
 
-![](/img/Hacknote/Hacknote3.png)
+<center>
+    <img src="/img/Hacknote/Hacknote3.png" width="850">
+</center>
 
 函数逻辑还是比较简单的，首先是菜单的显示：
 
-![](/img/Hacknote/Hacknote4.png)
+<center>
+    <img src="/img/Hacknote/Hacknote4.png" width="850">
+</center>
 
 然后是对各个功能的处理函数，首先是功能1添加note：
 
-![](/img/Hacknote/Hacknote5.png)
+<center>
+    <img src="/img/Hacknote/Hacknote5.png" width="850">
+</center>
 
 Add函数首先会判断目前note的数量，如果超过5，那么会显示’Full’然后退出。如果没有超过5会从0开始遍历，直到找到一个空的项，申请一个8字节的堆块。如果分配错误，返回’Alloca Error’并退出，分配成功则将储存一个指针指向0x804862b，另一个指针指向note的内容，而0x804862b位置是一个输出note内容的函数sub_804862b：
 
-![](/img/Hacknote/Hacknote6.png)
+<center>
+    <img src="/img/Hacknote/Hacknote6.png" width="850">
+</center>
 
 之后根据读入的size大小申请一个堆块，再读入字符串为内容，最后将note的计数加1。
 
 然后是对功能2删除note的处理函数：
 
-![](/img/Hacknote/Hacknote7.png)
+<center>
+    <img src="/img/Hacknote/Hacknote7.png" width="850">
+</center>
 
 Delete函数相对就比较简单了，判断一下要读入的要删除note的编号是否符合范围要求，再判断一下编号对应的note有没有，如果没有就返回‘Out of bound!’，如果有就free对应的note。
 
 接着是功能3打印note：
 
-![](/img/Hacknote/Hacknote8.png)
+<center>
+    <img src="/img/Hacknote/Hacknote8.png" width="850">
+</center>
 
 Print函数和Delete函数很像，只是最后是调用Add函数中的sub_804862b函数输出指定的编号对应的note的内容。
 
 最后是退出程序：
 
-![](/img/Hacknote/Hacknote9.png)
+<center>
+    <img src="/img/Hacknote/Hacknote9.png" width="850">
+</center>
 
 程序的逻辑比较简单，通过逆向的伪代码基本已经了解透彻了。
 
@@ -189,4 +207,6 @@ sh.close()
 
 脚本运行结果：
 
-![](/img/Hacknote/Hacknote10.png)
+<center>
+    <img src="/img/Hacknote/Hacknote10.png" width="850">
+</center>

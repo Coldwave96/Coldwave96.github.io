@@ -19,17 +19,23 @@ Typo作为ARM架构的题目，算是简单的入门题，让初学者能够了�
 
 程序看起来是一个很有趣的打字游戏：
 
-![](/img/Typo/Typo1.png)
+<center>
+    <img src="/img/Typo/Typo1.png" width="850">
+</center>
 
 checksec发现是arm架构的32位程序：
 
-![](/img/Typo/Typo2.png)
+<center>
+    <img src="/img/Typo/Typo2.png" width="850">
+</center>
 
 ## Step 2
 
 再简单的温习一下ARM架构的函数调用：
 
-![](/img/Typo/Typo3.png)
+<center>
+    <img src="/img/Typo/Typo3.png" width="850">
+</center>
 
 * R0～R3通常用于传参，剩下的参数从右向左依次入栈，被调用者实现栈平衡，返回值存放在R0中；
 
@@ -45,7 +51,9 @@ checksec发现是arm架构的32位程序：
 
 ARM架构的栈布局如下图所示：
 
-![](/img/Typo/Typo4.png)
+<center>
+    <img src="/img/Typo/Typo4.png" width="850">
+</center>
 
 main stack frame为调用函数的栈帧，func1 stack frame为当前函数(被调用者)的栈帧，栈底在高地址，栈向下增长。图中FP就是栈基址，它指向函数的栈帧起始地址；
 
@@ -55,25 +63,35 @@ SP则是函数的栈指针，它指向栈顶的位置。ARM压栈的顺序很是
 
 回到Typo程序本身，在程序中有‘/bin/sh’字符串：
 
-![](/img/Typo/Typo5.png)
+<center>
+    <img src="/img/Typo/Typo5.png" width="850">
+</center>
 
 同时看到是sub_10ba8函数调用这个字符串，根据sub_10ba8函数发现这个函数其实就是system函数。在这个函数下面紧接着就是sub_110b4函数可以调用sub_10ba8即system函数。
 
-![](/img/Typo/Typo6.png)
+<center>
+    <img src="/img/Typo/Typo6.png" width="850">
+</center>
 
 有了system函数和’/bin/sh’，接下来需要的是找一个gadget控制R0寄存器：
 
-![](/img/Typo/Typo7.png)
+<center>
+    <img src="/img/Typo/Typo7.png" width="850">
+</center>
 
 根据找到的gadget构造这样的栈结构：
 
-![](/img/Typo/Typo8.png)
+<center>
+    <img src="/img/Typo/Typo8.png" width="850">
+</center>
 
 这样在程序返回时, 经过ROP Chain就会实现`r0 -> “/bin/sh”`, `r4 -> junk_data`, `pc = system_addr`的效果, 进而执行`system("/bin/sh")`来get shell。
 
 最后就是寻找溢出点，确定padding的长度。
 
-![](/img/Typo/Typo9.png)
+<center>
+    <img src="/img/Typo/Typo9.png" width="850">
+</center>
 
 利用cyclic可以计算出padding长度112。
 
@@ -99,4 +117,6 @@ sh.close()
 
 运行结果：
 
-![](/img/Typo/Typo10.png)
+<center>
+    <img src="/img/Typo/Typo10.png" width="850">
+</center>

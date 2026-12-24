@@ -16,7 +16,9 @@ tags:
 
 libc_csu_init函数功能是对libc进行初始化操作，一般程序都会调用libc函数，所以这个函数基本上都存在，故而称为万能gadgets。
 
-![](/img/Useful-Gadgets/Useful-Gadgets1.png)
+<center>
+    <img src="/img/Useful-Gadgets/Useful-Gadgets1.png" width="850">
+</center>
 
 通过汇编代码可以发现，利用这两个gadgets可以依次实现rbx、rbp、r12、rdx、rsi、edi寄存器的赋值。
 
@@ -32,29 +34,41 @@ libc_csu_init函数功能是对libc进行初始化操作，一般程序都会调
 
 程序运行截图：
 
-![](/img/Useful-Gadgets/Useful-Gadgets2.png)
+<center>
+    <img src="/img/Useful-Gadgets/Useful-Gadgets2.png" width="850">
+</center>
 
 checksec：64位程序
 
-![](/img/Useful-Gadgets/Useful-Gadgets3.png)
+<center>
+    <img src="/img/Useful-Gadgets/Useful-Gadgets3.png" width="850">
+</center>
 
 ### Step 2
 
 把程序丢到hopper中，发现main函数中read函数存在溢出漏洞：
 
-![](/img/Useful-Gadgets/Useful-Gadgets4.png)
+<center>
+    <img src="/img/Useful-Gadgets/Useful-Gadgets4.png" width="850">
+</center>
 
 看一下vul函数，发现只要调用vul函数，且将vul函数的第3个参数设为3即可：
 
-![](/img/Useful-Gadgets/Useful-Gadgets5.png)
+<center>
+    <img src="/img/Useful-Gadgets/Useful-Gadgets5.png" width="850">
+</center>
 
 由于这是64位的程序，所以通过寄存器传参，但是通过ROPgadget并没有发现可以用的gadgets：
 
-![](/img/Useful-Gadgets/Useful-Gadgets6.png)
+<center>
+    <img src="/img/Useful-Gadgets/Useful-Gadgets6.png" width="850">
+</center>
 
 于是我们就想到万能gadgets：
 
-![](/img/Useful-Gadgets/Useful-Gadgets7.png)
+<center>
+    <img src="/img/Useful-Gadgets/Useful-Gadgets7.png" width="850">
+</center>
 
 所以可以构造这样一个ROP链：首先跳转到loc_4011fe即gadget1给寄存器赋值，然后ret到gadget2将参数转移到需要的寄存器中去，但是gadget2运行后会再次执行一遍gadget1，这样会使得栈空间提升8*7总共56字节，所以我们还需要padding56个字节，然后才能覆盖ret到需要的地址上去。
 
@@ -91,4 +105,6 @@ checksec：64位程序
 
 EXP运行结果图：
 
-![](/img/Useful-Gadgets/Useful-Gadgets8.png)
+<center>
+    <img src="/img/Useful-Gadgets/Useful-Gadgets8.png" width="850">
+</center>

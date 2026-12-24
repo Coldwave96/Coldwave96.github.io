@@ -21,7 +21,9 @@ tags:
 
 ## 网络拓扑图
 
-![实验网络拓扑图](/img/scan/scan1.png)
+<center>
+    <img src="/img/scan/scan1.png" width="850" alt="实验网络拓扑图">
+</center>
 
 ## 实验过程
 1.	在windows虚拟机中利用WVS工具对靶机进行扫描；
@@ -42,15 +44,21 @@ WVS一般用于对企业内联网，外延网或者面向其他人员客户等�
 
 通过对比本次实验对同一台靶机的两种工具扫描结果，发现arachni扫描到的漏洞或威胁数量上远远少于wvs的结果（PS.当然wvs中也有不少威胁属于误报。），从下面的图片中可以直观的察觉。
 
-![WVS扫描结果概览](/img/scan/scan2.png)
+<center>
+    <img src="/img/scan/scan2.png" width="850" alt="WVS扫描结果概览">
+</center>
 
-![ arachni扫描结果概览（共45个Issues）](/img/scan/scan3.png)
+<center>
+    <img src="/img/scan/scan3.png" width="850" alt="arachni扫描结果概览（共45个Issues）">
+</center>
 
 个人感觉arachni主要专注于协议以及网站数据流量方面的问题，对于注入漏洞没有很好的检测。而wvs在注入漏洞方面下了很大的功夫，还会在扫描结果中给出其自动化注入脚本尝试的每一次注入语句及反馈。
 
 另外wvs还提供一些手动工具，可以手动去验证扫描出的威胁是否确确实实是存在的漏洞，这也是前文提到的wvs只是列出威胁而不是仅仅上报确定的漏洞。Arachni列出的所有Issues不清楚是否全是确定验证过的漏洞，这一条也需要后续的继续实验。
 
-![wvs扫描到的漏洞类型列表](/img/scan/scan4.png)
+<center>
+    <img src="/img/scan/scan4.png" width="850" alt="wvs扫描到的漏洞类型列表">
+</center>
 
 ### 扫面结果呈现
 
@@ -60,9 +68,13 @@ WVS一般用于对企业内联网，外延网或者面向其他人员客户等�
 
 （3）wvs还给出了很多其他类型的漏洞，比如CSRF，弱口令，上传漏洞等问题，相较之下arachni全面性上就不足了。
 
-![wvs扫描的请求及响应包](/img/scan/scan5.png)
+<center>
+    <img src="/img/scan/scan5.png" width="850" alt="wvs扫描的请求及响应包">
+</center>
 
-![arachni扫描的请求及响应包](/img/scan/scan6.png)
+<center>
+    <img src="/img/scan/scan6.png" width="850" alt="arachni扫描的请求及响应包">
+</center>
 
 ## 总结
 通过本次实验，大体上了解了两款漏扫工具的使用，功能及特色，但也只是略懂皮毛，上面也提到了还需继续研究的两个问题。

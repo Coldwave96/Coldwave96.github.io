@@ -19,29 +19,41 @@ tags:
 
 还是一样的套路，checksec：32位程序，没有什么特殊的保护措施：
 
-![](/img/XMAN-level2/XMAN1.png)
+<center>
+    <img src="/img/XMAN-level2/XMAN1.png" width="850">
+</center>
 
 程序运行如下图所示：
 
-![](/img/XMAN-level2/XMAN2.png)
+<center>
+    <img src="/img/XMAN-level2/XMAN2.png" width="850">
+</center>
 
 ## Step 2
 
 将程序拖到hopper disassembler中，还是熟悉的vulnerable_function函数，这次不同的是不再有callsystem函数直接利用了：
 
-![](/img/XMAN-level2/XMAN3.png)
+<center>
+    <img src="/img/XMAN-level2/XMAN3.png" width="850">
+</center>
 
 但是发现存在system函数：
 
-![](/img/XMAN-level2/XMAN4.png)
+<center>
+    <img src="/img/XMAN-level2/XMAN4.png" width="850">
+</center>
 
 所以需要调用这个函数传入参数，如“/bin/sh”，我们在程序里找一下有木有这个字符串：
 
-![](/img/XMAN-level2/XMAN5.png)
+<center>
+    <img src="/img/XMAN-level2/XMAN5.png" width="850">
+</center>
 
 果然在数据中找到hint，这样思路就完整了。利用vulnerable_function函数的栈溢出覆盖返回地址，使得程序跳转到system函数，然后覆盖这个函数jmp到的GOT表地址为数据中的“/bin/sh”即可，下图为system函数的汇编代码：
 
-![](/img/XMAN-level2/XMAN6.png)
+<center>
+    <img src="/img/XMAN-level2/XMAN6.png" width="850">
+</center>
 
 ## Step 3
 
@@ -75,4 +87,6 @@ sh.close()
 
 执行EXP即可获得最终flag：
 
-![](/img/XMAN-level2/XMAN7.png)
+<center>
+    <img src="/img/XMAN-level2/XMAN7.png" width="850">
+</center>

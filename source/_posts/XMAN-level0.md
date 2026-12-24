@@ -19,7 +19,9 @@ tags:
 
 首先checksec一下程序：
 
-![](/img/XMAN-level0/XMAN1.png)
+<center>
+    <img src="/img/XMAN-level0/XMAN1.png" width="850">
+</center>
 
 checksec是检查程序是否打开或关闭某些保护机制的一个脚本。相关参数意义为：
 
@@ -35,19 +37,25 @@ checksec是检查程序是否打开或关闭某些保护机制的一个脚本。
 
 运行程序如下图所示：
 
-![](/img/XMAN-level0/XMAN2.png)
+<center>
+    <img src="/img/XMAN-level0/XMAN2.png" width="850">
+</center>
 
 ## Step 2
 
 把程序拖到Hopper Disassambler中看下伪C代码：
 
-![](/img/XMAN-level0/XMAN3.png)
+<center>
+    <img src="/img/XMAN-level0/XMAN3.png" width="850">
+</center>
 
 函数中有个非常明显的vulnerable_function函数，明确的告诉我们存在漏洞，看下代码果然存在栈溢出漏洞。
 
 然后还看到一个callsystem函数，在函数中调用了shell：
 
-![](/img/XMAN-level0/XMAN4.png)
+<center>
+    <img src="/img/XMAN-level0/XMAN4.png" width="850">
+</center>
 
 这样思路就很简单了，通过vulnerable_function函数的栈溢出覆盖返回地址，跳转到callsystem函数入口调出shell。
 
@@ -55,7 +63,9 @@ checksec是检查程序是否打开或关闭某些保护机制的一个脚本。
 
 由vulnerable_function函数可以发现buffer到rbp的距离为0x80字节，加上0x08字节的rbp（64位程序中rbp为8字节，32位程序中为4字节），这样就可以得到vulnerable_function函数的返回地址了，然后把这个返回地址覆盖为callsystem函数的入口地址即可：
 
-![](/img/XMAN-level0/XMAN5.png)
+<center>
+    <img src="/img/XMAN-level0/XMAN5.png" width="850">
+</center>
 
 ## Appendix
 

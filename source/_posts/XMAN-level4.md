@@ -20,23 +20,33 @@ tags:
 
 程序运行图：
 
-![](/img/XMAN-level4/XMAN1.png)
+<center>
+    <img src="/img/XMAN-level4/XMAN1.png" width="850">
+</center>
 
 checksec：32位程序，仅开启DEP保护
 
-![](/img/XMAN-level4/XMAN2.png)
+<center>
+    <img src="/img/XMAN-level4/XMAN2.png" width="850">
+</center>
 
 ## Step 2
 
 把程序丢到hopper中，发现vulnerable_function函数中的read函数存在溢出漏洞：
 
-![](/img/XMAN-level4/XMAN3.png)
+<center>
+    <img src="/img/XMAN-level4/XMAN3.png" width="850">
+</center>
 
 但是程序中既找不到system函数也找不到`/bin/sh`的字符串：
 
-![](/img/XMAN-level4/XMAN4.png)
+<center>
+    <img src="/img/XMAN-level4/XMAN4.png" width="850">
+</center>
 
-![](/img/XMAN-level4/XMAN5.png)
+<center>
+    <img src="/img/XMAN-level4/XMAN5.png" width="850">
+</center>
 
 所以第一反应是和[level3](https://coldwave96.github.io/2020/05/20/XMAN-level3/)一样，leak出libc地址然后调用libc中的system函数。
 
@@ -99,4 +109,6 @@ DynELF是pwntools中专门用来应对没有libc情况的漏洞利用模块，�
 
 脚本运行结果图：
 
-![](/img/XMAN-level4/XMAN6.png)
+<center>
+    <img src="/img/XMAN-level4/XMAN6.png" width="850">
+</center>

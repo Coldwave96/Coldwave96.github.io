@@ -87,12 +87,18 @@ Webshell作为黑客惯用的入侵工具，是以php、asp、jsp、perl、cgi�
 其中，TextCNN 网络的结构为输入层，嵌入层，3 个卷积核大小分别为 3、4、5 的卷积层，然后将 3 个卷积层的池化结果拼接后传入全连接层，插入 Dropout 层防止过拟合，最后传入输出层。二分类网络就是简单的 MLP 网络。最后将两个网络连接，获取最终的判断结果。
 
 网络结构如下：
-![](/img/WebshellCNN/WebshellCNN1.png)
+<center>
+    <img src="/img/WebshellCNN/WebshellCNN1.png" width="850">
+</center>
 
 ## 结果评估
 
 训练过程中的表现如下：
-![](/img/WebshellCNN/WebshellCNN2.png)
+<center>
+    <img src="/img/WebshellCNN/WebshellCNN2.png" width="850">
+</center>
 
 模型评估结果如下：
-![](/img/WebshellCNN/WebshellCNN3.png)
+<center>
+    <img src="/img/WebshellCNN/WebshellCNN3.png" width="850">
+</center>

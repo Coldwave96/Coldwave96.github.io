@@ -21,33 +21,47 @@ tags:
 
 程序正常运行截图：
 
-![](/img/split/split1.png)
+<center>
+    <img src="/img/split/split1.png" width="850">
+</center>
 
 checksec：32位程序，只开启了DEP保护
 
-![](/img/split/split2.png)
+<center>
+    <img src="/img/split/split2.png" width="850">
+</center>
 
 ### Step 2
 
 把程序丢到hopper中看下，发现在pwnme函数中fgets函数存在溢出漏洞：
 
-![](/img/split/split3.png)
+<center>
+    <img src="/img/split/split3.png" width="850">
+</center>
 
 同时程序中存在system函数，可以执行系统命令：
 
-![](/img/split/split4.png)
+<center>
+    <img src="/img/split/split4.png" width="850">
+</center>
 
 再找下程序中有没有’/bin/sh’字符串：
 
-![](/img/split/split5.png)
+<center>
+    <img src="/img/split/split5.png" width="850">
+</center>
 
 可惜，没有找到。不过在hopper中看到一个有趣的字符串“/bin/ls”：
 
-![](/img/split/split6.png)
+<center>
+    <img src="/img/split/split6.png" width="850">
+</center>
 
 有这个也无法看到flag，那么再去找一下“flag.txt”字符串：
 
-![](/img/split/split7.png)
+<center>
+    <img src="/img/split/split7.png" width="850">
+</center>
 
 Surprise！！！居然有“/bin/cat flag.txt”字符串。到此思路就清晰了，fgets函数溢出覆盖返回地址跳转到system执行“/bin/cat flag.txt”的命令即可。
 
@@ -74,7 +88,9 @@ Surprise！！！居然有“/bin/cat flag.txt”字符串。到此思路就清�
 
 代码运行结果：
 
-![](/img/split/split8.png)
+<center>
+    <img src="/img/split/split8.png" width="850">
+</center>
 
 ## split
 
@@ -82,11 +98,15 @@ Surprise！！！居然有“/bin/cat flag.txt”字符串。到此思路就清�
 
 程序运行截图：
 
-![](/img/split/split9.png)
+<center>
+    <img src="/img/split/split9.png" width="850">
+</center>
 
 checksec还是一样的仅开启DEP保护，只是程序变成了64位：
 
-![](/img/split/split10.png)
+<center>
+    <img src="/img/split/split10.png" width="850">
+</center>
 
 ### Step 2
 
@@ -123,8 +143,12 @@ checksec还是一样的仅开启DEP保护，只是程序变成了64位：
 
 其中rop_addr是通过`ROPgadget --binary ./split --only 'pop|ret’`命令找到的：
 
-![](/img/split/split11.png)
+<center>
+    <img src="/img/split/split11.png" width="850">
+</center>
 
 EXP脚本运行结果图：
 
-![](/img/split/split12.png)
+<center>
+    <img src="/img/split/split12.png" width="850">
+</center>

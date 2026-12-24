@@ -21,25 +21,35 @@ tags:
 
 程序正常运行截图：
 
-![](/img/fluff/fluff1.png)
+<center>
+    <img src="/img/fluff/fluff1.png" width="850">
+</center>
 
 checksec：
 
-![](/img/fluff/fluff2.png)
+<center>
+    <img src="/img/fluff/fluff2.png" width="850">
+</center>
 
 ### Step 2
 
 依然是pwnme中fgets函数存在溢出：
 
-![](/img/fluff/fluff3.png)
+<center>
+    <img src="/img/fluff/fluff3.png" width="850">
+</center>
 
 虽然程序中有system函数，但是没有可利用的字符串：
 
-![](/img/fluff/fluff4.png)
+<center>
+    <img src="/img/fluff/fluff4.png" width="850">
+</center>
 
 所以需要向内存中写入需要的字符串，再找一下可以实现目标的指令段：
 
-![](/img/fluff/fluff5.png)
+<center>
+    <img src="/img/fluff/fluff5.png" width="850">
+</center>
 
 也没有可以利用的指令段，似乎陷入死局？
 
@@ -51,23 +61,33 @@ checksec：
 
 不妨逆向思维倒推一下，我们需要写内存的操作，那么肯定要mov [reg]，reg；ret的结构：
 
-![](/img/fluff/fluff6.png)
+<center>
+    <img src="/img/fluff/fluff6.png" width="850">
+</center>
 
 这个函数是可以实现，首先考虑控制写入的地址，那么往前推我们需要控制ecx寄存器，给ecx赋值：
 
-![](/img/fluff/fluff7.png)
+<center>
+    <img src="/img/fluff/fluff7.png" width="850">
+</center>
 
 xchg指令是交换两个寄存器的值，那么从上面的函数中截取部分是可以实现给ecx赋值的，但是我们就要改为控制edx寄存器：
 
-![](/img/fluff/fluff8.png)
+<center>
+    <img src="/img/fluff/fluff8.png" width="850">
+</center>
 
 * 这段指令会将edx和ebx异或的值放入edx。所以我们需要pop edx；xor ebx，ebx；或者pop ebx；xor edx，edx；（A异或0仍为A）
 
-![](/img/fluff/fluff9.png)
+<center>
+    <img src="/img/fluff/fluff9.png" width="850">
+</center>
 
 所以还需要pop ebx；ret：
 
-![](/img/fluff/fluff10.png)
+<center>
+    <img src="/img/fluff/fluff10.png" width="850">
+</center>
 
 完美，前半部分控制内存地址的ropchain已经补充完成。下面是控制字符串的写入，也是从sub_8048692函数开始，倒推需要控制edx。
 
@@ -79,7 +99,9 @@ xchg指令是交换两个寄存器的值，那么从上面的函数中截取部�
 
 最终实现控制写入的字符串，下面做一个草图帮助一下理解以及EXP的编写：
 
-![](/img/fluff/fluff11.png)
+<center>
+    <img src="/img/fluff/fluff11.png" width="850">
+</center>
 
 ### Step 4
 
@@ -125,21 +147,29 @@ xchg指令是交换两个寄存器的值，那么从上面的函数中截取部�
 
 EXP运行结果：
 
-![](/img/fluff/fluff12.png)
+<center>
+    <img src="/img/fluff/fluff12.png" width="850">
+</center>
 
 ## fluff
 
 像32位程序一样寻找完整的ROP Chain：
 
-![](/img/fluff/fluff13.png)
+<center>
+    <img src="/img/fluff/fluff13.png" width="850">
+</center>
 
 加上控制r12寄存器的指令段：
 
-![](/img/fluff/fluff14.png)
+<center>
+    <img src="/img/fluff/fluff14.png" width="850">
+</center>
 
 以及调用system函数传参的时候需要控制rdi寄存器：
 
-![](/img/fluff/fluff15.png)
+<center>
+    <img src="/img/fluff/fluff15.png" width="850">
+</center>
 
 万事俱备，直接给出EXP脚本：
 
@@ -184,4 +214,6 @@ EXP运行结果：
 
 EXP运行结果：
 
-![](/img/fluff/fluff16.png)
+<center>
+    <img src="/img/fluff/fluff16.png" width="850">
+</center>

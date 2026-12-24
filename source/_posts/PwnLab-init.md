@@ -18,21 +18,29 @@ tags:
 
 首先找下靶机地址：
 
-![](/img/PwnLab_init/PwnLab1.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab1.png" width="850">
+</center>
 
 扫描一下靶机的开放端口和服务：
 
-![](/img/PwnLab_init/PwnLab2.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab2.png" width="850">
+</center>
 
 ## Game Start
 
 先看下80端口的服务：
 
-![](/img/PwnLab_init/PwnLab3.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab3.png" width="850">
+</center>
 
 Login界面是一个看起来很简陋的登陆界面：
 
-![](/img/PwnLab_init/PwnLab4.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab4.png" width="850">
+</center>
 
 尝试对登录接口爆破和SQL注入均无结果。
 
@@ -40,7 +48,9 @@ Login界面是一个看起来很简陋的登陆界面：
 
 结合`nikto`给出的信息：
 
-![](/img/PwnLab_init/PwnLab5.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab5.png" width="850">
+</center>
 
 `/config.php`文件存在可能泄露数据库的信息，但是直接访问是没有数据的。
 
@@ -48,11 +58,15 @@ Login界面是一个看起来很简陋的登陆界面：
 
 最终payload是这样的：`http://172.16.83.142/?page=php://filter/read=convert.base64-encode/resource=config`（注意不用加.php后缀）
 
-![](/img/PwnLab_init/PwnLab6.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab6.png" width="850">
+</center>
 
 base64解码出来之后的结果中果然含有数据库的信息：
 
-![](/img/PwnLab_init/PwnLab7.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab7.png" width="850">
+</center>
 
 同样的方法我们可以获得`login.php`：
 
@@ -151,11 +165,15 @@ if(isset($_POST['submit'])) {
 
 通过泄露的数据库账号密码可以通过root远程登录mysql数据库：
 
-![](/img/PwnLab_init/PwnLab8.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab8.png" width="850">
+</center>
 
 根据提示在Users表中找到了3个账号。
 
-![](/img/PwnLab_init/PwnLab9.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab9.png" width="850">
+</center>
 
 密码很明显是base64编码的，解码之后得到3对账户和密码：
 
@@ -169,19 +187,27 @@ if(isset($_POST['submit'])) {
 
 就在kali自带的php webshell里挑一个`php-reverse-shell.php`改一下就可以。
 
-![](/img/PwnLab_init/PwnLab10.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab10.png" width="850">
+</center>
 
 先加个文件头：
 
-![](/img/PwnLab_init/PwnLab11.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab11.png" width="850">
+</center>
 
 再把反连IP和端口改成自己的：
 
-![](/img/PwnLab_init/PwnLab12.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab12.png" width="850">
+</center>
 
 最后文件名加上`.gif`的后缀，就可以成功上传：
 
-![](/img/PwnLab_init/PwnLab13.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab13.png" width="850">
+</center>
 
 ## Hint
 
@@ -225,11 +251,15 @@ if (isset($_COOKIE['lang']))
 
 可以看到cookie里有个有趣的参数`lang`可以实现访问任意文件：
 
-![](/img/PwnLab_init/PwnLab14.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab14.png" width="850">
+</center>
 
 于是利用这个漏洞触发webshell反弹shell:
 
-![](/img/PwnLab_init/PwnLab15.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab15.png" width="850">
+</center>
 
 可以看到利用Burp发包之后kali就接收到里反弹的shell。通过下面的命令即可转换成交互式shell。
 
@@ -241,56 +271,82 @@ python -c '__import__("pty").spawn("/bin/bash")’
 
 现在我们已经拿到目标机器的shell，下一步就是寻找有价值的信息。在`home`下发现4个用户：
 
-![](/img/PwnLab_init/PwnLab16.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab16.png" width="850">
+</center>
 
 尝试切换到这几个用户，`kent`下什么也没有：
 
-![](/img/PwnLab_init/PwnLab17.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab17.png" width="850">
+</center>
 
 `mike`的密码不对：
 
-![](/img/PwnLab_init/PwnLab18.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab18.png" width="850">
+</center>
 
 在`kane`目录下找到一个奇怪的文件`msgmike`：
 
-![](/img/PwnLab_init/PwnLab19.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab19.png" width="850">
+</center>
 
 是个可执行文件且存在`setuid`，`setgid`。执行发现调用了`cat`命令：
 
-![](/img/PwnLab_init/PwnLab20.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab20.png" width="850">
+</center>
 
 接下来将`cat`命令换成`bash`：
 
-![](/img/PwnLab_init/PwnLab21.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab21.png" width="850">
+</center>
 
 通过`export PATH=.:$PATH`命令修改一下系统路径PATH，再次运行`msgmike`就可以得到`mike`的bash：
 
-![](/img/PwnLab_init/PwnLab22.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab22.png" width="850">
+</center>
 
 回到`mike`的目录下，有个新的`msg2root`的程序，根据名字感觉是提权到`root`权限的东西：
 
-![](/img/PwnLab_init/PwnLab23.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab23.png" width="850">
+</center>
 
 但是看起来就是简单的将输入变成输出：
 
-![](/img/PwnLab_init/PwnLab24.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab24.png" width="850">
+</center>
 
 联想到`PwnLab`的名字，通过`scp`命令将这个程序传回本地，逆向分析一下：
 
-![](/img/PwnLab_init/PwnLab25.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab25.png" width="850">
+</center>
 
 `msg2root`逆向后的主函数伪代码如下：
 
-![](/img/PwnLab_init/PwnLab26.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab26.png" width="850">
+</center>
 
 其实是个很简单的程序，将输入写入到`/root/message.txt`中，然后`system`执行。那通过`;`截断就可以绕过了。
 
-![](/img/PwnLab_init/PwnLab27.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab27.png" width="850">
+</center>
 
 ## Finished
 
 可以看到我们已经得到了`root`的权限，最后就是去根目录下读`flag.txt`文件了：
 
-![](/img/PwnLab_init/PwnLab28.png)
+<center>
+    <img src="/img/PwnLab_init/PwnLab28.png" width="850">
+</center>
 
 完结，撒花～～

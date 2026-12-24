@@ -20,9 +20,13 @@ The project is to create a C/S architectural model-based chat system. The chat s
 
 There are 8 protocols needs to be implemented in this chat system. At the beginning when a client connects to the server, the server will response with some initialized messages. After the socket is established, the client would be able to change identity, join rooms, ask for room list and room content information, create room, delete room, send messages, and quit the service. The following figures show how the server and client react to the eight protocols.
 
-![Protocol diagram of the chat server](/img/ChatSystem/Picture1.png)
+<center>
+    <img src="/img/ChatSystem/Picture1.png" width="850" alt="Protocol diagram of the chat server">
+</center>
 
-![Protocol diagram of the chat client](/img/ChatSystem/Picture2.png)
+<center>
+    <img src="/img/ChatSystem/Picture2.png" width="850" alt="Protocol diagram of the chat client">
+</center>
 
 ### 2.1.Initialization
 
@@ -36,43 +40,57 @@ The server will listen to the specified port. Once a client connects to the serv
 
 Illustrated by the following figure:
 
-![Initialization between the server and clients](/img/ChatSystem/Picture3.png)
+<center>
+    <img src="/img/ChatSystem/Picture3.png" width="850" alt="Initialization between the server and clients">
+</center>
 
 ### 2.2.Identity Change Protocol
 
 When client sends a IdentityChange message to the server, the server will respond with a NewIdentity message. If the client wants to change to an invalid or existed identity, the value of former and identity field in NewIdentity message is same. And this NewIdentity message is only sent to the corresponding client. Otherwise, server will broadcast this NewIdentity message to all clients in the same chat room.
 
-![Identity Change Protocol between the server and clients](/img/ChatSystem/Picture4.png)
+<center>
+    <img src="/img/ChatSystem/Picture4.png" width="850" alt="Identity Change Protocol between the server and clients">
+</center>
 
 ### 2.3.Join Room Protocol
 
 When client sends a Join message to the server, the server will respond with a RoomChange message. If the client wants to join an invalid or non-existed room, the value of former and roomid in RoomChange message is same. And this RoomChange message is only sent to the corresponding client. Otherwise, server will broadcast this RoomChange message to all clients in the former and changed room. If client joins the MainHall, server will also send RoomList message and RoomComtents message after RoomChange message.
 
-![Join Room Protocol between the server and clients](/img/ChatSystem/Picture5.png)
+<center>
+    <img src="/img/ChatSystem/Picture5.png" width="850" alt="Join Room Protocol between the server and clients">
+</center>
 
 ### 2.4.Create Room Protocol
 
 When client sends a CreateRoom message, the server will respond with a RoomList message. If the client wants to create a valid room, the server will respond with a RoomList message with the new room in the list.
 
-![Create Room Protocol between the server and clients](/img/ChatSystem/Picture6.png)
+<center>
+    <img src="/img/ChatSystem/Picture6.png" width="850" alt="Create Room Protocol between the server and clients">
+</center>
 
 ### 2.5.Room Content Protocol
 
 When client sends a Who message, the server will respond with a RoomContents Message.
 
-![Room Content Protocol between the server and clients](/img/ChatSystem/Picture7.png)
+<center>
+    <img src="/img/ChatSystem/Picture7.png" width="850" alt="Room Content Protocol between the server and clients">
+</center>
 
 ### 2.6.Room List Protocol
 
 When client sends a List message, the server will respond with a RoomList message.
 
-![Room List Protocol between the server and clients](/img/ChatSystem/Picture8.png)
+<center>
+    <img src="/img/ChatSystem/Picture8.png" width="850" alt="Room List Protocol between the server and clients">
+</center>
 
 ### 2.7.Message Protocol
 
 When client input anything except for the commands, the client will take the input as messages and send the Message to the server. Then server will broadcast the Message to all clients in the same room.
 
-![Message Protocol between the server and clients](/img/ChatSystem/Picture9.png)
+<center>
+    <img src="/img/ChatSystem/Picture9.png" width="850" alt="Message Protocol between the server and clients">
+</center>
 
 ### 2.8.Delete Room Protocol
 
@@ -82,7 +100,9 @@ When client sends Delete message, the server will do the following things:
 * 2.If all conditions are met, server will move all users in that room to the MainHall and delete the room. Also, the server will send RoomChange message as well as RoomList message and RoomContents message to these clients.
 * 3.Send RoomList message to the client which want to delete a room.
 
-![Delete Room Protocol between the server and client](/img/ChatSystem/Picture10.png)
+<center>
+    <img src="/img/ChatSystem/Picture10.png" width="850" alt="Delete Room Protocol between the server and client">
+</center>
 
 ### 2.9.Quit Protocol
 
@@ -108,7 +128,9 @@ For a multi-server chat system, we have to do the following:
 * 4.Client compatibility: New applications are able to interoperate across multiple devices at the same time, such as web, mobile and desktop, and even smart TV.
 Thus, the overall framework design is shown in the figure below.
 
-![The overall framework design of multi-server chat system](/img/ChatSystem/Picture11.png)
+<center>
+    <img src="/img/ChatSystem/Picture11.png" width="850" alt="The overall framework design of multi-server chat system">
+</center>
 
 The client layer is supposed to deal with compatibility issues with various devices, message channel management and maintenance, and data security.
 
@@ -127,7 +149,9 @@ First option is to provide a master server. The master server has a router table
 
 Another option is to implement a message queue based on a publish-subscribe system. The basic structure is shown in the figure bellow.
 
-![Cross-server communication via message queues](/img/ChatSystem/Picture12.png)
+<center>
+    <img src="/img/ChatSystem/Picture12.png" width="850" alt="Cross-server communication via message queues">
+</center>
 
 Assume there is a client 1 login in at the ChatServer 1 and a client 2 login in at the ChatServer 2. ChatServer 1 and ChatServer 2 will subscribe to messages about “client 1” and “client 2”in the message queue respectively. If client 2 sends a message to client 1, the ChatServer 2 will publish the message with a flag “client 1” to the message queue. Then message queue will notify ChatServer 1 that someone sends a message to client 1. Chatserver 1 will access this message and send it to client 1.
 

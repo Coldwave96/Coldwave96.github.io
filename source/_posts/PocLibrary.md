@@ -24,19 +24,27 @@ Python下的开发GUI的库大体上有PyQt，wxPython和Tkinter。由于这次�
 
 首先设计一个选择POC/EXP模块的主界面：
 
-![](/img/PocLibrary/PocLibrary1.png)
+<center>
+    <img src="/img/PocLibrary/PocLibrary1.png" width="850">
+</center>
 
 然后再设计一个显示某个POC/EXP脚本信息的子界面：
 
-![](/img/PocLibrary/PocLibrary2.png)
+<center>
+    <img src="/img/PocLibrary/PocLibrary2.png" width="850">
+</center>
 
 考虑到错误处理，于是再创建一个错误信息告警界面：
 
-![](/img/PocLibrary/PocLibrary3.png)
+<center>
+    <img src="/img/PocLibrary/PocLibrary3.png" width="850">
+</center>
 
 这时wxFormBuilder会帮我们自动生成好界面的代码：
 
-![](/img/PocLibrary/PocLibrary4.png)
+<center>
+    <img src="/img/PocLibrary/PocLibrary4.png" width="850">
+</center>
 
 可以看到有很多种语言的版本，我们选择Python版的。
 
@@ -44,13 +52,17 @@ Python下的开发GUI的库大体上有PyQt，wxPython和Tkinter。由于这次�
 
 界面搭好之后就是按照界面上的预想功能去实现。在主界面上有一个下拉的List，可以选择POC/EXP模块。
 
-![](/img/PocLibrary/PocLibrary5.png)
+<center>
+    <img src="/img/PocLibrary/PocLibrary5.png" width="850">
+</center>
 
 图中展示了1.0版本中的模块，目前总共有14个模块，具体参见[项目主页](https://github.com/Coldwave96/PocLibrary)。
 
 选好模块之后，点击确定Button会触发Bind的事件，根据提交的模块的值去定制显示信息的子界面。在子界面中继续选择想要查看的POC/EXP脚本，点击确定Button显示POC/EXP信息、POC/EXP脚本的用法以及对应的漏洞信息。
 
-![](/img/PocLibrary/PocLibrary6.png)
+<center>
+    <img src="/img/PocLibrary/PocLibrary6.png" width="850">
+</center>
 
 并提供了Copy功能复制POC/EXP脚本内容，但是目前有些脚本因为Bug无法复制，只能手动复制。
 

@@ -18,41 +18,57 @@ tags:
 
 首先找靶机IP：
 
-![](/img/Brainpan1/Brainpan1.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan1.png" width="850">
+</center>
 
 扫描靶机开放端口：
 
-![](/img/Brainpan1/Brainpan2.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan2.png" width="850">
+</center>
 
 ## Step 2
 
 9999端口：
 
-![](/img/Brainpan1/Brainpan3.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan3.png" width="850">
+</center>
 
 看起来需要一个密码，只能先跳过。
 
 10000端口是http的服务，浏览器看上去只是一张图片的静态页面：
 
-![](/img/Brainpan1/Brainpan4.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan4.png" width="850">
+</center>
 
 目录扫描发现有个bin目录：
 
-![](/img/Brainpan1/Brainpan5.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan5.png" width="850">
+</center>
 
 访问bin目录，有个exe文件：
 
-![](/img/Brainpan1/Brainpan6.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan6.png" width="850">
+</center>
 
 ## Step 3
 
 通过IDA逆向之后发现这是9999端口运行的程序：
 
-![](/img/Brainpan1/Brainpan7.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan7.png" width="850">
+</center>
 
 在程序中发现一个`get_reply`函数：
 
-![](/img/Brainpan1/Brainpan8.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan8.png" width="850">
+</center>
 
 在函数中可以看到调用strcpy，而在主函数中&Dest长度可以到1000字节，get_reply函数中Source只有0x208字节即520字节。所以这里存在栈溢出漏洞，当填充了`520(Source_data)+4(EBP)`总共524字节的数据之后就可以控制函数的返回地址。
 
@@ -60,7 +76,9 @@ tags:
 
 在程序中找到311712F3的地址有jmp esp指令，再通过msfvenom生成payload：
 
-![](/img/Brainpan1/Brainpan9.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan9.png" width="850">
+</center>
 
 最终的利用脚本为：
 
@@ -100,12 +118,16 @@ s.send(payload)
 
 运行脚本之后就可以获取反弹shell：
 
-![](/img/Brainpan1/Brainpan10.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan10.png" width="850">
+</center>
 
 ## Step 4
 
 根据之前靶机题权最简单的方式，直接查看sudo权限，提示我们可以以root权限运行`/home/anansi/bin/anansi_util`：
 
-![](/img/Brainpan1/Brainpan11.png)
+<center>
+    <img src="/img/Brainpan1/Brainpan11.png" width="850">
+</center>
 
 sudo执行之后根据命令提示可以直接接命令，所以当接上`/bin/bash`命令之后就可以获得root权限的shell。

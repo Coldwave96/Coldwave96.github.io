@@ -110,8 +110,12 @@ print "flag: PCTF{" + hashlib.sha256(value).hexdigest() + "}"
 
 执行之后就可以得到出发后门的参数以及flag：
 
-![](/img/Backdoor/Backdoor1.png)
+<center>
+    <img src="/img/Backdoor/Backdoor1.png" width="850">
+</center>
 
 后门程序在Win XP中复现成功，弹出了计算器：
 
-![](/img/Backdoor/Backdoor2.png)
+<center>
+    <img src="/img/Backdoor/Backdoor2.png" width="850">
+</center>

@@ -20,31 +20,43 @@ tags:
 
 程序运行截图：
 
-![](/img/XMAN-level3/XMAN1.png)
+<center>
+    <img src="/img/XMAN-level3/XMAN1.png" width="850">
+</center>
 
 checksec：32位程序，开启DEP保护
 
-![](/img/XMAN-level3/XMAN2.png)
+<center>
+    <img src="/img/XMAN-level3/XMAN2.png" width="850">
+</center>
 
 ## Step 2
 
 将程序拖到hopper disassembler中去发现程序中依然存在vulnerable_function函数，但是不再有system函数和‘/bin/sh’的字符串。
 
-![](/img/XMAN-level3/XMAN3.png)
+<center>
+    <img src="/img/XMAN-level3/XMAN3.png" width="850">
+</center>
 
 但是同时题目也给了libc-2.19.so，把该文件也拖到hopper中发现system函数：
 
-![](/img/XMAN-level3/XMAN4.png)
+<center>
+    <img src="/img/XMAN-level3/XMAN4.png" width="850">
+</center>
 
 通过ROPgadget找到libc-2.19.so中’/bin/sh’字符串的位置：
 
-![](/img/XMAN-level3/XMAN5.png)
+<center>
+    <img src="/img/XMAN-level3/XMAN5.png" width="850">
+</center>
 
 参考之前的栈溢出系列以及[ROP Emporium の ret2win](https://coldwave96.github.io/2020/05/19/ret2win/)，现在的思路就是vulnerable_function函数溢出去执行lib-2.19.so文件中的system函数，同时传入参数’/bin/sh’。
 
 理想中的栈布局为：
 
-![](/img/XMAN-level3/XMAN6.png)
+<center>
+    <img src="/img/XMAN-level3/XMAN6.png" width="850">
+</center>
 
 说是vulnerable_function函数溢出，其实实际上是read函数溢出。所以我们需要将read函数的返回地址覆盖为system函数的入口地址，然后根据函数调用规则，设置一下system函数的返回地址为0xdeadbeef（毫无意义的地址），最后是system函数的参数即‘bin/sh’字符串的地址。
 
@@ -68,7 +80,9 @@ func_addr - func_libc = test_addr - test_libc
 
 为了输出write_got对应的实际地址，需要构造下面的栈布局：
 
-![](/img/XMAN-level3/XMAN7.png)
+<center>
+    <img src="/img/XMAN-level3/XMAN7.png" width="850">
+</center>
 
 将read函数的返回地址覆盖为write_plt，设置write函数返回地址为vulnerable_function函数入口地址（原因下面会提到）。
 
@@ -88,7 +102,9 @@ func_addr - func_libc = test_addr - test_libc
 
 运行结果：
 
-![](/img/XMAN-level3/XMAN8.png)
+<center>
+    <img src="/img/XMAN-level3/XMAN8.png" width="850">
+</center>
 
 ## Appendix
 

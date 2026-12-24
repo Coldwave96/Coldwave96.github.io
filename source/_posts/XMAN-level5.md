@@ -127,7 +127,9 @@ tags:
 
 EXP运行结果：
 
-![](/img/XMAN-level5/XMAN1.png)
+<center>
+    <img src="/img/XMAN-level5/XMAN1.png" width="850">
+</center>
 
 ## PS
 

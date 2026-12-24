@@ -22,7 +22,9 @@ Unlink机制的利用是堆溢出中很常见的手段，这里记录一下自�
 
 基本过程套用CTF Wiki的经典图示：
 
-![](/img/Unlink/Unlink1.png)
+<center>
+    <img src="/img/Unlink/Unlink1.png" width="850">
+</center>
 
 chunk的合并分为向前和向后合并，这里的前和后都是指在物理内存中的位置，而不是fd和bk链表所指的堆块。以当前chunk为基准，将previous free chunk合并到当前chunk称为向后合并，将next free chunk合并到当前chunk称为向前合并。
 

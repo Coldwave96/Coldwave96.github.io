@@ -15,19 +15,27 @@ tags:
 
 打开界面之后提示我们通过51端口访问：
 
-![](/img/JarvisOJ-WEB-1/WEB1.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB1.png" width="850">
+</center>
 
 根据提示通过curl指定本地端口即可获得flag：
 
-![](/img/JarvisOJ-WEB-1/WEB2.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB2.png" width="850">
+</center>
 
-![](/img/JarvisOJ-WEB-1/WEB3.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB3.png" width="850">
+</center>
 
 ## Localhost
 
 打开后提示只能通过本地地址访问：
 
-![](/img/JarvisOJ-WEB-1/WEB4.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB4.png" width="850">
+</center>
 
 通过抓包在文件头添加`X-Forwarded-For：127.0.0.1`标签，伪造localhost地址即可获得flag。
 
@@ -35,11 +43,15 @@ tags:
 
 打开界面就是一个密码输入框：
 
-![](/img/JarvisOJ-WEB-1/WEB5.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB5.png" width="850">
+</center>
 
 随便输入一个密码提示密码错误。试了很久注入，也没什么头绪，就抓包看一下：
 
-![](/img/JarvisOJ-WEB-1/WEB6.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB6.png" width="850">
+</center>
 
 果然提示了一个hint，这是一个SQL注入，需要通过寻找合适的密码构造`SELECT * FROM admin WHERE username = 'admin' and password = '' or 'XXX`这样的语句。
 
@@ -49,15 +61,21 @@ tags:
 
 打开后就是一张神盾局logo的图片，查看下源码有个很有趣的地方：
 
-![](/img/JarvisOJ-WEB-1/WEB7.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB7.png" width="850">
+</center>
 
 点进去一看就是一张图片，但是是被解析成脚本的，再解码一下img后面的参数为shield.jpg。猜测img参数存在文件包含漏洞，将index.php通过base64加密得到aW5kZXgucGhw，提交后得到下面的源码：
 
-![](/img/JarvisOJ-WEB-1/WEB8.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB8.png" width="850">
+</center>
 
 接下来base64加密shield.php，提交c2hpZWxkLnBocA==，得到下图：
 
-![](/img/JarvisOJ-WEB-1/WEB9.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB9.png" width="850">
+</center>
 
 直接访问pctf.php,`http://web.jarvisoj.com:32768/showimg.php?img=cGN0Zi5waHA=`却提示文件不存在。
 
@@ -87,17 +105,23 @@ tags:
 
 访问`http://web.jarvisoj.com:32768/index.php?class=O:6:"Shield":1:{s:4:"file";s:8:"pctf.php";}`查看源代码得到flag:
 
-![](/img/JarvisOJ-WEB-1/WEB10.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB10.png" width="850">
+</center>
 
 ## Admin
 
 访问页面只有hello world，扫了下网站目录，发现有robots.txt，然后指向admin_s3cr3t.php。
 
-![](/img/JarvisOJ-WEB-1/WEB11.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB11.png" width="850">
+</center>
 
 但是这是个错误的flag。再次失去线索，尝试burp抓包试一下:
 
-![](/img/JarvisOJ-WEB-1/WEB12.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB12.png" width="850">
+</center>
 
 果然发现一个有趣的admin=0，结合题目，改包admin=1提交获取flag。
 
@@ -105,11 +129,15 @@ tags:
 
 打开后是一个提交框，查看源码有具体脚本：
 
-![](/img/JarvisOJ-WEB-1/WEB13.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB13.png" width="850">
+</center>
 
 抓包发现提交的只是特定的值，默认格式是json：
 
-![](/img/JarvisOJ-WEB-1/WEB14.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB14.png" width="850">
+</center>
 
 其实这里存在XXE漏洞，将Content-Type的值为application/xml,然后传入xml代码：
 
@@ -125,7 +153,9 @@ tags:
 
 打开提示只有admin才能看见flag，burp抓包发现奇怪的cookie：
 
-![](/img/JarvisOJ-WEB-1/WEB15.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB15.png" width="850">
+</center>
 
 其实之前在实验吧玩过同样的套路，这是hash长度扩展攻击。真正的解题在于存在源码泄露,在`http://web.jarvisoj.com:32778/index.php~`可以找到源码，然后知道这是hash长度扩展攻击。
 
@@ -163,13 +193,17 @@ for i in range(1,30):
 
 `role=s%3A5%3A%22admin%22%3B%00%00%00%00%00%00%00%C0%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%00%80s%3A5%3A%22guest%22%3B; hsh=fcdc3840332555511c4e4323f6decb07`
 
-![](/img/JarvisOJ-WEB-1/WEB16.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB16.png" width="850">
+</center>
 
 ## IN A Mess
 
 打开之后查看源码发现一个index.phps提示，访问发现是网站源代码。
 
-![](/img/JarvisOJ-WEB-1/WEB17.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB17.png" width="850">
+</center>
 
 出现3个参数：id，a，b。
 
@@ -185,15 +219,21 @@ a：由data进行赋值：$data = @file_get_contents($a,'r') 而又有$data=="11
 
 最后构造payload：id=0e&a=data:,1112 is a nice lab!&b=%00411111，得到：
 
-![](/img/JarvisOJ-WEB-1/WEB18.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB18.png" width="850">
+</center>
 
 看起来像是一个网址，访问一下，页面上没什么东西，但是发现url自动跳转为`http://web.jarvisoj.com:32780/%5EHT2mCpcvOLf/index.php?id=1`，猜测id参数存在注入漏洞。
 
 经过尝试，发现过滤了空格。改用`/**/`替代空格发现还是不行，发现`/***/`可以。同时还过滤了union,select，通过双写可绕过。
 
-![](/img/JarvisOJ-WEB-1/WEB19.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB19.png" width="850">
+</center>
 
-![](/img/JarvisOJ-WEB-1/WEB20.png)
+<center>
+    <img src="/img/JarvisOJ-WEB-1/WEB20.png" width="850">
+</center>
 
 开始尝试：
 

@@ -16,33 +16,47 @@ tags:
 
 程序运行截图：看起来是一道典型的堆溢出题目
 
-![](/img/ItemBoard/ItemBoard1.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard1.png" width="850">
+</center>
 
 checksec：64位程序，有DEP和ASLR保护机制
 
-![](/img/ItemBoard/ItemBoard2.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard2.png" width="850">
+</center>
 
 ## Analysis
 
 将程序通过IDA Pro逆向查看伪代码，首先是main函数：
 
-![](/img/ItemBoard/ItemBoard3.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard3.png" width="850">
+</center>
 
 new_item函数创建新的item：
 
-![](/img/ItemBoard/ItemBoard4.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard4.png" width="850">
+</center>
 
 list_item列出所有的item：
 
-![](/img/ItemBoard/ItemBoard5.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard5.png" width="850">
+</center>
 
 show_item展示具体的item：
 
-![](/img/ItemBoard/ItemBoard6.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard6.png" width="850">
+</center>
 
 remove_item函数删除item：
 
-![](/img/ItemBoard/ItemBoard7.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard7.png" width="850">
+</center>
 
 通过初步的分析发现代码中存在两处问题：
 
@@ -56,11 +70,15 @@ remove_item函数删除item：
 
 本地调试环境：
 
-![](/img/ItemBoard/ItemBoard8.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard8.png" width="850">
+</center>
 
 题目给的是glibc 2.19版本的：
 
-![](/img/ItemBoard/ItemBoard9.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard9.png" width="850">
+</center>
 
 ## Solution
 
@@ -136,4 +154,6 @@ sh.close()
 
 运行结果：
 
-![](/img/ItemBoard/ItemBoard10.png)
+<center>
+    <img src="/img/ItemBoard/ItemBoard10.png" width="850">
+</center>

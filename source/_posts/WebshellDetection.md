@@ -38,7 +38,9 @@ tags:
 
 处理的原始数据就是Webshell源码(php，asp，jsp格式)：
 
-![cmdjsp.jsp](/img/WebshellDetection/WebshellDetection1.png)
+<center>
+    <img src="/img/WebshellDetection/WebshellDetection1.png" width="850" alt="cmdjsp.jsp">
+</center>
 
 或是这样的一句话木马：
 
@@ -132,9 +134,13 @@ def do_GNB(x, y):
 
 运行后的结果如下图所示：
 
-![](/img/WebshellDetection/WebshellDetection2.png)
+<center>
+    <img src="/img/WebshellDetection/WebshellDetection2.png" width="850">
+</center>
 
-![](/img/WebshellDetection/WebshellDetection3.png)
+<center>
+    <img src="/img/WebshellDetection/WebshellDetection3.png" width="850">
+</center>
 
 经过统计，准确度超过9成，同时误报率不超过1%。不过暂时手上的数据量比较少，所以实际情况中可能达不到预期的性能。
 

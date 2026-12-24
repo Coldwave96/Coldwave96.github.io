@@ -13,19 +13,25 @@ tags:
 
 程序运行截图：
 
-![](/img/fm/fm1.png)
+<center>
+    <img src="/img/fm/fm1.png" width="850">
+</center>
 
 <!-- more -->
 
 checksec发现存在Canary以及DEP保护：
 
-![](/img/fm/fm2.png)
+<center>
+    <img src="/img/fm/fm2.png" width="850">
+</center>
 
 ## Analysis
 
 将程序通过IDA打开，首先是main函数：
 
-![](/img/fm/fm3.png)
+<center>
+    <img src="/img/fm/fm3.png" width="850">
+</center>
 
 可以看到主函数里就已经存在`system("/bin/sh")`的语句，基本思路当然要满足跳转条件，执行该语句。
 
@@ -115,7 +121,9 @@ int main(int argc, char *argv[]) {
 
 如果用户输入的不是正常的字符串，而是格式化字符串`%x%x`，则会输出内存中的数据：
 
-![](/img/fm/fm4.png)
+<center>
+    <img src="/img/fm/fm4.png" width="850">
+</center>
 
 这是由于printf函数并不知道参数个数，在其内部有个指针，用来检索格式化字符串。对于特定类型的格式化字符串，去取相应参数的值，直到结束。所以尽管程序中没有参数，上面的代码也会将输入的fromat string后面的内存当作参数以%x即16进制方式输出，造成内存泄漏的问题。
 
@@ -141,11 +149,15 @@ int main(int argc, char *argv[]) {
 
 首先是main函数中的x位置，根据下图x_addr应该是0x804a02c：
 
-![](/img/fm/fm5.png)
+<center>
+    <img src="/img/fm/fm5.png" width="850">
+</center>
 
 然后再确定偏移：
 
-![](/img/fm/fm6.png)
+<center>
+    <img src="/img/fm/fm6.png" width="850">
+</center>
 
 将程序断在printf函数，发现输入的数据“aaaaaa”在栈上地址为0xffb171ec，原来数据的地址为0xffb171c0。两者地址差值便是偏移为44。这个程序是32位程序，每个格式化字符串位4字节，所以偏移数为11。
 
@@ -168,4 +180,6 @@ sh.close()
 
 脚本本地运行结果：
 
-![](/img/fm/fm7.png)
+<center>
+    <img src="/img/fm/fm7.png" width="850">
+</center>

@@ -21,11 +21,15 @@ tags:
 
 程序运行图：
 
-![](/img/ret2csu/ret2csu1.png)
+<center>
+    <img src="/img/ret2csu/ret2csu1.png" width="850">
+</center>
 
 checksec：
 
-![](/img/ret2csu/ret2csu2.png)
+<center>
+    <img src="/img/ret2csu/ret2csu2.png" width="850">
+</center>
 
 根据提示，最终还是要调用ret2win函数，但是对相应寄存器有了一定限制。
 
@@ -33,19 +37,27 @@ checksec：
 
 把程序丢到hopper中发现pwnme函数中fgets函数存在溢出漏洞：
 
-![](/img/ret2csu/ret2csu3.png)
+<center>
+    <img src="/img/ret2csu/ret2csu3.png" width="850">
+</center>
 
 根据提示我们是需要调用ret2win函数：
 
-![](/img/ret2csu/ret2csu4.png)
+<center>
+    <img src="/img/ret2csu/ret2csu4.png" width="850">
+</center>
 
 并且提示我们需要将低3个参数即rdx寄存器的值置为0xdeadcafebabebeef，但是通过ROPgadget我们并没有找到可以控制rdx寄存器的gadgets：
 
-![](/img/ret2csu/ret2csu5.png)
+<center>
+    <img src="/img/ret2csu/ret2csu5.png" width="850">
+</center>
 
 根据[ret2csu - 万能gadgets](https://coldwave96.github.io/2020/06/15/Useful-Gadgets/)我们可以选择利用万能gedgets实现传参：
 
-![](/img/ret2csu/ret2csu6.png)
+<center>
+    <img src="/img/ret2csu/ret2csu6.png" width="850">
+</center>
 
 主要思路和easy_csu差不多，同样通过init_array_start函数的指针来跳过gadget2中的那条call指令。
 
@@ -79,7 +91,9 @@ EXP脚本如下：
 
 EXP脚本运行结果：
 
-![](/img/ret2csu/ret2csu7.png)
+<center>
+    <img src="/img/ret2csu/ret2csu7.png" width="850">
+</center>
 
 ## End
 
