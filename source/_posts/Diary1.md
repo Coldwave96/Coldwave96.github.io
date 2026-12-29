@@ -2,8 +2,7 @@
 title: 随笔 1
 date: 2020-05-01 17:16:24
 categories:
-- Miscellaneous
-- Trips
+- Misc
 tags:
 - Diary
 - Japan

@@ -2,8 +2,7 @@
 title: A Decentralized Chat Application
 date: 2021-11-02 17:28:03
 categories:
-- Program
-- Java
+- Dev
 tags:
 - Github
 ---

@@ -1,9 +1,8 @@
 ---
 title: 开源组件实现 Software Defined Perimeter
 date: 2021-06-08 11:03:22
-categories: 
-- Security Framework
-- Zero Trust
+categories:
+- Security
 tags:
 - Zero Trust
 - SDP

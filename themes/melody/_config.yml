@@ -19,8 +19,8 @@ theme_color:
 menu:
   Home: /
   Archives: /archives
-  # Tags: /tags
-  # Categories: /categories
+  Tags: /tags
+  Categories: /categories
   Library: /Library
   Tools: /Tools
   About: /about
@@ -82,7 +82,7 @@ mathjax:
 katex:
   enable: true
   cdn:
-    css: https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css
+    css: https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css
   hide_scrollbar: true
 
 # Toggle fireworks (IE >= 10)
@@ -118,14 +118,14 @@ scripts:
 # ---------------
 cdn:
   css:
-    fontawesome: https://cdn.jsdelivr.net/npm/font-awesome@latest/css/font-awesome.min.css
+    fontawesome: https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css
     # fontawesomeV5: https://use.fontawesome.com/releases/v5.3.1/css/all.css
   js:
-    anime: https://cdn.jsdelivr.net/npm/animejs@latest/anime.min.js
-    jquery: https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js
-    fancybox: https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.js
-    velocity: https://cdn.jsdelivr.net/npm/velocity-animate@latest/velocity.min.js
-    velocity-ui: https://cdn.jsdelivr.net/npm/velocity-ui-pack@latest/velocity.ui.min.js
+    anime: https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js
+    jquery: https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js
+    fancybox: https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js
+    velocity: https://cdn.jsdelivr.net/npm/velocity-animate@1.5.2/velocity.min.js
+    velocity-ui: https://cdn.jsdelivr.net/npm/velocity-ui-pack@1.2.2/velocity.ui.min.js
 
 # Post info settings
 # ---------------
@@ -221,7 +221,7 @@ disqus:
 
 # valine comment system. https://valine.js.org
 valine:
-  enable: ture # if you want use valine,please set this value is ture
+  enable: true # if you want use valine,please set this value is true
   appId: R82KAmOmkqMWNJs72Fx4ub1O-gzGzoHsz # leancloud application app id
   appKey: Sq4B8VcTqxJ2qCeJLJa3KbKz # leancloud application app key
   notify: false # valine mail notify (true/false) https://github.com/xCss/Valine/wiki

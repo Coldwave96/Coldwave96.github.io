@@ -2,10 +2,9 @@
 title: Python实现TCP旁路阻断
 date: 2019-12-02 19:54:32
 categories:
-- Program
-- Python
+- Security
 tags:
-- By-pass Block
+- Security
 ---
 ## 1 背景
 

@@ -2,10 +2,10 @@
 title: LLaMA - Open and Efficient Foundation Language Models
 date: 2023-03-28 16:27:39
 categories:
-- Essay
-- Notes
+- AI
 tags:
-- NLP
+- AI
+- LLM
 ---
 
 ## Info

@@ -2,10 +2,10 @@
 title: Framework of building SecLLM 
 date: 2024-03-31 11:39:36
 categories:
-- Theories
 - AI
 tags:
-- NLP
+- AI
+- LLM
 ---
 # 集团网络安全大模型建设方案
 

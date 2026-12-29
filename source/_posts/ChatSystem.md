@@ -2,8 +2,7 @@
 title: A Simple Chat System
 date: 2021-09-17 17:38:03
 categories:
-- Program
-- Java
+- Dev
 tags:
 - Github
 ---

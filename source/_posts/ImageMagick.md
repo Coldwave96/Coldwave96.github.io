@@ -2,8 +2,7 @@
 title: ImageMagick命令执行漏洞（CVE-2016-3714）浅析
 date: 2020-08-04 17:56:09
 categories:
-- Vulnerabilities
-- WEB
+- Security
 tags:
 - RCE
 ---

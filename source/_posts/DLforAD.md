@@ -2,11 +2,10 @@
 title: Deep Learning for Anomaly Detection - A Review
 date: 2023-03-21 16:36:58
 categories:
-- Essay
-- Notes
+- AI
 tags:
 - Anomaly Detection
-- Deep Learning
+- Machine Learning
 ---
 ## Info
 

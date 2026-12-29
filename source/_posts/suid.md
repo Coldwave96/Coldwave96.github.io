@@ -2,10 +2,9 @@
 title: Linux的SUID提权
 date: 2019-11-15 11:15:40
 categories:
-- Tools
-- Penetration Test
+- Security
 tags:
-- Strategy
+- Pentest
 ---
 ## 背景
 

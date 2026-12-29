@@ -1,10 +1,9 @@
 ---
 title: 一些概念
 date: 2020-06-01 14:11:00
-categories: 
-- Theories
-- Assembler
-tags: 
+categories:
+- Binary
+tags:
 - PWN
 - Reverse
 ---

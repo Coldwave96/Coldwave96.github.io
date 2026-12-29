@@ -2,168 +2,156 @@
 title: Library
 date: 2020-08-26 15:58:48
 ---
-### Machine Learning
-- [PyTorch](https://pytorch.org)
-- [[Machine Learning] 机器学习常见算法分类汇总](https://www.cnblogs.com/maybe2030/p/4665816.html)
-- [浅谈MFCC](https://blog.csdn.net/fengzhonghen/article/details/51722555)
-- [世界主要生理数据库（心电为主）](https://www.cnblogs.com/myohao/p/8538740.html)
-- [EEG信号MATLAB分析平台设计——信号分析部分](http://www.doc88.com/p-9018922273786.html)
-- [Hilbert-Huang Transform: matlab 希尔伯特-黄变换: matlab实现](https://www.cnblogs.com/minks/p/5671246.html)
-- [Kaggle](https://www.kaggle.com/c/seizure-detection/data)
-- [基于机器学习的WebShell检测方法与实现（上）](https://www.freebuf.com/articles/web/181169.html)
-- [一种新的分词方法在机器学习中的应用](https://www.freebuf.com/articles/web/210449.html)
-- [用机器学习玩转恶意URL检测](https://www.freebuf.com/articles/network/131279.html)
-- [机器学习——Java调用sklearn生成好的Logistic模型进行鸢尾花的预测](https://www.cnblogs.com/baby-lily/p/10822048.html)
-- [tensorflow机器学习模型的跨平台上线](https://www.cnblogs.com/pinard/p/9251296.html)
-- [利用深度学习检测恶意PowerShell](https://www.freebuf.com/articles/network/213619.html)
-- [Datasets |  MIT Lincoln Laboratory](http://www.ll.mit.edu/r-d/datasets)
-- [Datasets | Canadian Institute for Cybersecurity](https://www.unb.ca/cic/datasets/index.html)
-- [网络安全领域中基于PCAP流量的数据集](https://www.cnblogs.com/answer-lin/p/10269057.html)
-- [USTC-TK2016工具集和USTC-TFC2016数据集的使用](https://blog.csdn.net/u010916338/article/details/86511009)
-- [机器学习之安全数据集](https://xz.aliyun.com/t/1879)
-- [The CTU-13 Dataset. A Labeled Dataset with Botnet, Normal and Background traffic.](https://mcfp.weebly.com/the-ctu-13-dataset-a-labeled-dataset-with-botnet-normal-and-background-traffic.html)
+<style>
+.nh-intro{background:linear-gradient(135deg,#f0f9ff 0%,#f2fffb 100%);border:1px solid #d6efff;border-left:4px solid #49B1F5;border-radius:8px;padding:18px 22px;margin-bottom:20px}
+.nh-intro p{margin:6px 0;color:#1F2D3D;line-height:1.75;font-size:14px}
+.nh-meta{font-size:12px;color:#858585}
+.nh-meta a{color:#1B9EF3;text-decoration:none}
+.nh-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+.nh-nav a{display:inline-block;padding:5px 13px;border-radius:999px;background:#eef7fe;color:#1B9EF3;font-size:13px;text-decoration:none!important;border:1px solid #d6efff;transition:all .2s}
+.nh-nav a:hover{background:#49B1F5;color:#fff!important}
+.nh-sec{margin-top:30px;scroll-margin-top:20px}
+.nh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:11px;margin:12px 0 22px}
+.nh-card{display:block;padding:12px 14px;border:1px solid #e8eef2;border-radius:8px;background:#fff;text-decoration:none!important;color:#1F2D3D!important;transition:all .18s ease}
+.nh-card:hover{border-color:#49B1F5;box-shadow:0 4px 14px rgba(73,181,245,.14);transform:translateY(-2px)}
+.nh-featured{background:#fbfffe;border-color:#bceee8}
+.nh-title{font-weight:600;font-size:14px;color:#1F2D3D;margin-bottom:5px;line-height:1.45;word-break:break-word}
+.nh-card:hover .nh-title{color:#1B9EF3}
+.nh-desc{font-size:12px;color:#858585;line-height:1.6}
+.nh-badge{display:inline-block;font-size:11px;line-height:1.4;padding:1px 6px;border-radius:4px;margin-left:4px;background:#e8f6ff;color:#1B9EF3;font-weight:normal;white-space:nowrap}
+.nh-badge.own{background:#e6fbf8;color:#00a693}
+.nh-badge.x{background:#f3f4f6;color:#374151}
+.nh-note{font-size:12px;color:#858585;margin:0 0 8px;line-height:1.6}
+.nh-related{font-size:13px;margin:0 0 10px;line-height:1.8}
+.nh-related a{color:#1B9EF3;text-decoration:none}
+</style>
 
-### Technical Papers
-- [4 种常见“无文件”攻击技术解析](https://zhuanlan.zhihu.com/p/49563271)
-- [hash长度扩展攻击](https://err0rzz.github.io/2017/09/18/hash%E9%95%BF%E5%BA%A6%E6%89%A9%E5%B1%95%E6%94%BB%E5%87%BB/)
-- [【实战1】记一次提至Administrator权限实战](https://xz.aliyun.com/t/5080)
-- [[原创]实验：SMB抓包破解windows登陆密码 ](https://bbs.pediy.com/thread-176189.htm)
-- [Java类WebServer及中间件拿webshell方法总结](https://www.cnblogs.com/shellr00t/p/5965727.html)
-- [CRLF Injection漏洞的利用与实例分析](https://blog.csdn.net/think_ycx/article/details/50267801)
-- [利用DNS隧道构建隐蔽C&C信道](https://www.freebuf.com/articles/network/208242.html)
-- [工控资产嗅探与分析实践](https://www.freebuf.com/articles/ics-articles/209786.html)
-- [以某家用摄像头测评入手谈物联网智能家居安全](https://www.freebuf.com/articles/terminal/207584.html)
-- [利用ICMP进行命令控制和隧道传输](https://www.freebuf.com/sectool/210450.html)
-- [PC微信逆向：发送与接收消息的分析与代码实现](https://www.freebuf.com/articles/others-articles/210289.html)
-- [php限制命令执行绕过（mail函数执行可以试试）](https://www.cnblogs.com/R4v3n/articles/9081202.html)
-- [利用PHP的字符串解析特性Bypass](https://www.freebuf.com/articles/web/213359.html)
-- [Jenkins脏牛漏洞FRP内网提权](https://www.freebuf.com/articles/web/215183.html)
-- [Padding Oracle Attack实例分析](http://blog.zhaojie.me/2010/10/padding-oracle-attack-in-detail.html)
-- [看我如何利用LXD实现权限提升](https://www.freebuf.com/articles/system/216803.html)
-- [看我如何通过参数污染绕过IDOR](https://www.freebuf.com/vuls/216774.html)
-- [【提权】Linux的SUID提权](https://www.jianshu.com/p/0c22c450f971)
-- [存储型XSS的攻防：不想做开发的黑客不是好黑客](https://www.freebuf.com/vuls/217092.html)
-- [一些不包含数字和字母的webshell](https://www.leavesongs.com/PENETRATION/webshell-without-alphanum.html)
-- [未知攻焉知防——XXE漏洞攻防](https://security.tencent.com/index.php/blog/msg/69)
-- [浅谈XXE攻击](https://www.freebuf.com/articles/web/126788.html)
-- [SQL注入一些过滤及绕过总结](https://blog.csdn.net/weixin_44300286/article/details/96597167)
-- [ATT&CK之防御逃逸](https://www.freebuf.com/articles/network/223910.html)
-- [Office控件钓鱼：混淆拼接篇](https://www.freebuf.com/articles/es/224347.html)
-- [渗透不会反弹shell？来教你写一个cmd的shell](https://www.freebuf.com/column/227740.html)
-- [2020年仍然有效的一些XSS Payload](https://www.freebuf.com/articles/web/226719.html)
-- [权限维持及后门持久化技巧总结](https://www.freebuf.com/articles/system/229209.html)
-- [巧用匿名函数绕过D盾](https://www.freebuf.com/articles/web/229649.html)
-- [PHP Webshell检测与绕过](https://www.anquanke.com/post/id/197631#h3-10)
-- [【SQL注入】之MSSQL注入](https://www.cnblogs.com/yankaohaitaiwei/p/11809398.html)
-- [WEB安全攻防渗透测试实战指南](https://www.ms08067.com/map.html)
-- [渗透测试之信息收集](https://blog.csdn.net/qq_36119192/article/details/84027438)
-- [【技术分享】黑盒渗透测试的一些姿势和个人总结](https://www.anquanke.com/post/id/87177)
-- [网站渗透测试原理及详细过程](https://www.cnblogs.com/ECJTUACM-873284962/p/7795568.html)
-- [渗透攻防Web篇-SQL注入攻击初级](https://paper.seebug.org/15/)
-- [从入侵到变现——“黑洞”下的黑帽SEO分析](https://xz.aliyun.com/t/5019)
-- [Web中间件常见漏洞总结](https://www.sohu.com/a/296349255_354899)
-- [那些年让我们心惊胆战的IIS漏洞](http://www.myzaker.com/article/5bf65a3c77ac645bdf1f71dc)
-- [Windows入侵排查思路](https://www.cnblogs.com/bmjoker/p/9483729.html)
-- [Nginx配置不当（CRLF注入、目录穿越）](https://blog.csdn.net/qq_36374896/article/details/84143247)
-- [超实用！手把手教你如何用MSF进行后渗透测试！](https://www.cnblogs.com/diligenceday/p/11028462.html)
-- [有趣的php反序列化总结](http://www.91ri.org/15925.html)
-- [BypassAntiVirus](https://github.com/TideSec/BypassAntiVirus)
-- [Basic Linux Privilege Escalation](https://blog.g0tmi1k.com/2011/08/basic-linux-privilege-escalation/)
-- [红队后渗透测试中的文件传输技巧](https://zhuanlan.zhihu.com/p/58466418?utm_source=wechat_timeline)
-- [nmap脚本使用总结](https://www.cnblogs.com/h4ck0ne/p/5154683.html)
-- [Google Hacking的简单用法](https://blog.csdn.net/qq_36119192/article/details/84029809)
-- [美国情报人员使用的部分开源情报（OSINT）工具展示](https://mp.weixin.qq.com/s/xXvjRNGLGtTcRJMFVKEuRA)
-- [burpsuite中intruder标签内attack type四种类型的用法和区别](https://blog.csdn.net/u012804180/article/details/52015224)
-- [Reverse Shell Cheat Sheet](http://pentestmonkey.net/cheat-sheet/shells/reverse-shell-cheat-sheet)
-- [unix-privesc-check](http://pentestmonkey.net/tools/audit/unix-privesc-check)
-- [基于DNS隐蔽信道的攻击与检测](https://www.freebuf.com/articles/database/210250.html)
-- [利用CobaltStrike捆绑后门的艺术](https://www.freebuf.com/sectool/210416.html)
-- [渗透测试神器Cobalt Strike使用教程](https://www.freebuf.com/company-information/167460.html)
-- [Cobalt Strike简单使用](https://mp.weixin.qq.com/s/_PvGlpxwJQ_1e9EdKc3vpA)
-- [CobaltStrike使用详解](https://www.anquanke.com/post/id/235251)
+<div class="nh-intro">
+  <p><strong>AI 与大模型时代 · 安全研究资料库</strong>——把 2019 年收藏的拼凑教程换成了现在真正会反复打开的东西：一手 Agent 工程方法论、可动手的大模型课程、AI 安全与红队体系，再保留经久不衰的二进制与渗透底层框架。</p>
+  <p class="nh-meta">最近整理：2026-12-29（链接与仓库状态经实时核验）｜ 配套工具请见 <a href="/Tools/">Tools 工具箱 →</a> ｜ 按主题浏览全站文章：<a href="/tags/">标签云</a> · <a href="/categories/">分类目录</a></p>
+</div>
 
-### Security Info
-- [安全圈info](https://www.anquanquan.info/)
-- [FREEBUF](https://www.freebuf.com/)
-- [i春秋](https://www.ichunqiu.com/)
-- [MS08067](https://www.ms08067.com/)
-- [SecWiki](https://www.sec-wiki.com/index.php)
-- [吾爱破解](https://www.52pojie.cn/portal.php)
-- [hackone](https://www.hackerone.com/)
-- [先知社区](https://xz.aliyun.com/)
-- [Tools](https://www.t00ls.net/)
-- [Seebug](https://paper.seebug.org/)
-- [漏洞人生](http://www.vuln.cn/)
-- [安全客](https://www.anquanke.com/)
-- [CYBERPUNK](https://www.cyberpunk.rs/)
+<div class="nh-nav">
+  <a href="#lib-ai-reads">AI 精读与方法论</a>
+  <a href="#lib-ai-course">系统课程与动手</a>
+  <a href="#lib-agent">Agent 与工程生态</a>
+  <a href="#lib-ai-sec">AI 安全与红队</a>
+  <a href="#lib-own-ai">本站 AI 笔记</a>
+  <a href="#lib-sec">安全底层与靶场</a>
+  <a href="#lib-people">值得关注的作者</a>
+</div>
 
-### Knowledge Framework
-- [Wooyun Drops](https://wooyun.kieran.top/#!/)
-- [Spear-framework](http://dream0x01.com/spear-framework/)
-- [Exploit Database](https://www.exploit-db.com/)
-- [MITRE ATT&CK®](https://attack.mitre.org)
-- [ATT&CK® for Industrial Control Systems](https://collaborate.mitre.org/attackics/index.php/Main_Page)
-- [MITRE ATT&CK® Navigator](https://mitre-attack.github.io/attack-navigator/enterprise/)
-- [CTF Wiki](https://wiki.x10sec.org/#ctf-wiki)
-- [CTF-All-In-One](https://firmianay.gitbooks.io/ctf-all-in-one/content/)
-- [计算机书籍控](http://bestcbooks.com/)
+<div class="nh-sec" id="lib-ai-reads">
 
-### CTF
-- [CTFs](https://github.com/ctfs)
-- [CTFTools](https://www.ctftools.com/down/)
-- [pwntools](https://pwntoolsdocinzh-cn.readthedocs.io/en/master/index.html)
-- [SCTF2014 Writeup](http://rickgray.me/2014/12/08/sctf2014-writeup/)
-- [SCTF Writeup](https://www.secpulse.com/archives/2926.html)
-- [AWD攻防赛之各类漏洞FIX方案](https://www.freebuf.com/articles/web/208778.html)
-- [CTF工业信息安全大赛实践与分析](https://www.freebuf.com/articles/ics-articles/210687.html)
-- [【CTF杂项】常见文件文件头文件尾格式总结及各类文件头](https://blog.csdn.net/xiangshangbashaonian/article/details/80156865)
+## 01 · AI 精读：工程方法论与经典长文
+<p class="nh-note">少看二手焦虑文，多读一线团队复盘。这几篇基本定义了这两年 LLM 应用与 Agent 工程的主流共识。</p>
 
-### PWN & Reverse
-- [ret2libc过地址随机化](https://www.freebuf.com/articles/system/233514.html)
-- [图解利用虚函数过GS保护](https://www.freebuf.com/vuls/238736.html)
-- [Dwarf：一款基于Pyqt5和Frida的逆向分析调试工具](https://www.freebuf.com/sectool/212123.html)
-- [堆喷思想在glibc pwn中的应用](https://xz.aliyun.com/t/7189)
-- [Glibc PWN“堆风水”应用详解](https://www.freebuf.com/vuls/235626.html)
+<div class="nh-grid">
+  <a class="nh-card nh-featured" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer"><div class="nh-title">Building Effective Agents<span class="nh-badge">必读</span></div><div class="nh-desc">Anthropic 官方经典：Workflow 与 Agent 的边界、何时别上复杂 Agent</div></a>
+  <a class="nh-card nh-featured" href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener noreferrer"><div class="nh-title">Claude Code Best Practices<span class="nh-badge">必读</span></div><div class="nh-desc">Anthropic 官方总结：CLAUDE.md、上下文管理与高效 Agentic Coding 工作流</div></a>
+  <a class="nh-card" href="https://www.anthropic.com/engineering" target="_blank" rel="noopener noreferrer"><div class="nh-title">Anthropic Engineering Blog</div><div class="nh-desc">一线大模型团队的工程博客（Agent、Evals、基础设施深度复盘）</div></a>
+  <a class="nh-card" href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener noreferrer"><div class="nh-title">LLM Powered Autonomous Agents</div><div class="nh-desc">Lilian Weng 经典综述：规划、记忆与工具调用三大组件的系统梳理</div></a>
+  <a class="nh-card" href="https://lilianweng.github.io/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Lil'Log（Lilian Weng 博客）</div><div class="nh-desc">强化学习、对齐与 Agent 方向深度长文，质量极稳</div></a>
+  <a class="nh-card" href="https://eugeneyan.com/writing/llm-patterns/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Patterns for Building LLM Systems</div><div class="nh-desc">Eugene Yan：落地 LLM 产品的 7 个核心设计模式（评估、RAG、护栏等）</div></a>
+  <a class="nh-card" href="https://hamel.dev/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Hamel Husain's Blog<span class="nh-badge">Evals</span></div><div class="nh-desc">「Your AI Product Needs Evals」作者，LLM 评测与数据迭代方法论首选</div></a>
+  <a class="nh-card" href="https://www.promptingguide.ai/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Prompt Engineering Guide</div><div class="nh-desc">提示词工程系统指南（含论文索引，多语言含中文）</div></a>
+</div>
+</div>
 
-### Practice
-- [Jarvis OJ](https://www.jarvisoj.com/)
-- [pwnable.tw](https://pwnable.tw/)
-- [实验吧](https://www.shiyanbar.com/upgrade.html)
-- [Hack The Box](https://www.hackthebox.eu/home)
-- [ROP Emporium](https://ropemporium.com)
-- [Vulnhub](https://www.vulnhub.com/)
-- [PentesterLab渗透演练平台](https://www.cnblogs.com/ssooking/p/6362571.html)
-- [VulnStack](http://vulnstack.qiyuanxuetang.net/vuln/)
-- [[TOP10]十大渗透测试演练系统](https://www.freebuf.com/sectool/4708.html)
-- [CORS-Vulnerable-Lab：与COSR配置错误相关的漏洞代码靶场](https://www.freebuf.com/sectool/209605.html)
+<div class="nh-sec" id="lib-ai-course">
 
-### Forums
-- [PyTorch Forums](https://discuss.pytorch.org)
-- [RaidForums](https://raidforums.com/)
-- [MSJ](https://www.macserialjunkie.com/forum/)
-- [看雪安全论坛](https://bbs.pediy.com/)
+## 02 · 系统入门与动手课程
+<p class="nh-note">从「手搓一个 GPT」到「看懂现代 Transformer」，按顺序啃下来比刷短视频有效得多。</p>
 
-### Tools
-- [github安全整理](https://www.cnblogs.com/HacTF/p/9878301.html)
-- [Shodan](https://www.shodan.io/?language=en)
-- [Hunter](https://hunter.io/search)
-- [Skymem](http://www.skymem.info/)
-- [Shield.io](https://shields.io/)
-- [Awesome Wallpapers](https://wallhaven.cc/)
-- [Wallpaper Abyss](https://wall.alphacoders.com/?lang=Chinese)
-- [ACM Digital Library](https://dl.acm.org/)
-- [Guides for Tengwar and Runes](https://www.forodrim.org/daeron/md_teng_primers.html?__cf_chl_captcha_tk__=598a88b6ea6c7a2ce51ac4293d07a16a75700806-1598432443-0-AZ5YRrWepNN15GAZIvhhT-4hRC7HLt9Y_jgXhYNeofneYKflQvu6nMJOqrUu26UykdU8YNkThpbHVwSULfhkVcVkia_RJeBOxaja295Xg0unBtsdFpNwr0OFPtxxufONJ6ZkTSWiQGvH-1h6r9g4PYftbg8dYIKSijdf1vyvJj8xu4xJslQmaqj3bUSyAXrfeznYxI8YlDETM-ncU3u77_2JQYnj4zy2-t0TWMDQ5auHjo0IwE4x7XHeSezwjbSo4IYo9ETHXvuvUiwUzoi4-uwA1VZg-DMdqn8NmmYuyHUQ5LYEXBzwFl-J8Zf_JpgpLLeJtF9XQ3PLrjEDYd2DvUogYniBIUWvSipGmXjXJeGN-CJ41mB0w_m-y_Hg-44mflLyiD_K_-9KsWIcJ7u8H-v7_bs-1lLLbn_14O5c_dBX8p8bn7sHiMbKUzMrxYHwdgOyVnXWbQ0OsCkC4nZFszEP_nFHLehkParrpmYLb6XQzw04eJ3Y3P91nhrzx0LWMz3g1Ie-L8-gXaFqz0Z7aq9YTaTnsEEpDHWr2OMToBr0b9rDshiYSuUO-VOGEoKt5W71pRum7s8Ou3e5oh2Eny0)
-- [各类文件的文件头标志](https://blog.csdn.net/u014608280/article/details/79556814)
-- [Interactive Online Malware Analysis Sandbox - ANY.RUN](https://app.any.run/)
-- [jother编码](https://wooyun.js.org/drops/jother%E7%BC%96%E7%A0%81%E4%B9%8B%E8%B0%9C.html)
-- [iData](https://www.cn-ki.net/)
-- [Free Rainbow Tables](https://freerainbowtables.com/)
+<div class="nh-grid">
+  <a class="nh-card" href="https://github.com/rasbt/LLMs-from-scratch" target="_blank" rel="noopener noreferrer"><div class="nh-title">LLMs-from-scratch<span class="nh-badge">111k★</span></div><div class="nh-desc">Sebastian Raschka 名作：纯 PyTorch 从零实现 GPT，附预训练与微调代码</div></a>
+  <a class="nh-card" href="https://github.com/datawhalechina/happy-llm" target="_blank" rel="noopener noreferrer"><div class="nh-title">Happy-LLM（Datawhale）<span class="nh-badge">中文</span></div><div class="nh-desc">社区口碑很高的中文开源大模型教程：从 NLP 基础到手搓 LLaMA 与训练</div></a>
+  <a class="nh-card" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener noreferrer"><div class="nh-title">Neural Networks: Zero to Hero</div><div class="nh-desc">Andrej Karpathy 神课：从反向传播手写到 GPT 与分词器（视频 + Notebook）</div></a>
+  <a class="nh-card" href="https://github.com/openai/openai-cookbook" target="_blank" rel="noopener noreferrer"><div class="nh-title">OpenAI Cookbook<span class="nh-badge">官方</span></div><div class="nh-desc">官方示例菜谱库：RAG、函数调用、结构化输出与微调的可运行 Notebook</div></a>
+  <a class="nh-card" href="https://github.com/simonw/llm" target="_blank" rel="noopener noreferrer"><div class="nh-title">Simon Willison's LLM<span class="nh-badge">工具+教程</span></div><div class="nh-desc">命令行与 Python 调用多家模型的瑞士军刀，README 本身就是极好的实践指南</div></a>
+</div>
+</div>
 
-### Others
-- [Parallel_Tools_fix_for_Ubuntu_19.04](https://gist.github.com/mag911/1a5583a766467d6023584d738cee0d98)
-- [OSCP学习经验分享](https://www.freebuf.com/articles/neopoints/221948.html)
-- [渗透测试面试近期热门题](https://www.freebuf.com/vuls/228750.html)
-- [关于APP渗透测试的实践与思考](https://www.freebuf.com/articles/terminal/235143.html)
-- [APP安全检测手册](https://www.freebuf.com/articles/terminal/234926.html)
-- [渗透测试面试问题合集](https://www.freebuf.com/articles/web/245742.html)
-- [OSCP（Offensive Security Certified Professional）认证经验分享](https://www.freebuf.com/articles/others-articles/207347.html)
+<div class="nh-sec" id="lib-agent">
+
+## 03 · Agent、MCP 与 Context 工程规范
+<p class="nh-note">2025–2026 年 AI 工程的主线：从写 Prompt 转向设计上下文、工具接口与可复用技能包。</p>
+
+<div class="nh-grid">
+  <a class="nh-card" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Model Context Protocol (MCP) 官网</div><div class="nh-desc">Anthropic 发起的开放协议标准：让模型统一连接数据源、工具与上下文</div></a>
+  <a class="nh-card" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer"><div class="nh-title">MCP 官方 Servers 仓库<span class="nh-badge">93k★</span></div><div class="nh-desc">官方参考实现与生态服务器索引（文件系统、数据库、搜索、浏览器等）</div></a>
+  <a class="nh-card" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer"><div class="nh-title">Anthropic Agent Skills<span class="nh-badge">213k★</span></div><div class="nh-desc">Agent Skills 规范与官方示例库：用文件夹 + SKILL.md 封装可复用专业能力</div></a>
+  <a class="nh-card" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer"><div class="nh-title">Effective Context Engineering<span class="nh-badge">Context</span></div><div class="nh-desc">Anthropic：从 Prompt Engineering 走向 Context Engineering 的官方深度指南</div></a>
+  <a class="nh-card" href="https://www.anthropic.com/engineering/built-multi-agent-research-system" target="_blank" rel="noopener noreferrer"><div class="nh-title">Multi-Agent Research System 复盘</div><div class="nh-desc">Anthropic 多智能体研究系统的架构取舍与踩坑记录（何时多 Agent 才真正划算）</div></a>
+</div>
+</div>
+
+<div class="nh-sec" id="lib-ai-sec">
+
+## 04 · AI 安全、提示注入与红队体系
+<p class="nh-note">当应用从「聊天框」变成「能调工具的 Agent」，提示注入、越权工具调用与供应链风险就成了真正的攻击面。</p>
+
+<div class="nh-grid">
+  <a class="nh-card nh-featured" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer"><div class="nh-title">OWASP GenAI Security Project<span class="nh-badge">标准</span></div><div class="nh-desc">OWASP LLM Top 10 与 Agentic AI 安全威胁建模的权威入口</div></a>
+  <a class="nh-card" href="https://gandalf.lakera.ai/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Lakera Gandalf<span class="nh-badge">闯关游戏</span></div><div class="nh-desc">最直观的提示注入对抗练习：用话术让守卫交出密码，理解防御有多难</div></a>
+  <a class="nh-card" href="https://github.com/Tencent/AI-Infra-Guard" target="_blank" rel="noopener noreferrer"><div class="nh-title">AI-Infra-Guard（腾讯朱雀）<span class="nh-badge">8.1k★</span></div><div class="nh-desc">Agent 红队评测、MCP Server / Skills 安全扫描与 AI 组件漏洞库</div></a>
+  <a class="nh-card" href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener noreferrer"><div class="nh-title">promptfoo<span class="nh-badge">29k★</span></div><div class="nh-desc">开源 LLM 评测与红队测试框架，可用 YAML 批量做回归测试与攻击验证</div></a>
+  <a class="nh-card" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer"><div class="nh-title">NVIDIA garak<span class="nh-badge">13.7k★</span></div><div class="nh-desc">「大模型的 Nmap」：系统性探测幻觉、越狱、数据泄露等脆弱点</div></a>
+  <a class="nh-card" href="https://github.com/microsoft/PyRIT" target="_blank" rel="noopener noreferrer"><div class="nh-title">Microsoft PyRIT<span class="nh-badge">5.5k★</span></div><div class="nh-desc">微软开源的生成式 AI 风险识别与自动化红队工具包（Python）</div></a>
+</div>
+</div>
+
+<div class="nh-sec" id="lib-own-ai">
+
+## 05 · 站内 AI 与安全研究笔记精选
+<p class="nh-related">标签入口：<a href="/tags/AI/">AI</a> ｜ <a href="/tags/LLM/">LLM</a> ｜ 分类入口：<a href="/categories/AI/">AI 与大模型</a></p>
+
+<div class="nh-grid">
+  <a class="nh-card nh-featured" href="/2026/12/29/BarPilot/"><div class="nh-title">BarPilot：给 Touch Bar 装上 AI<span class="nh-badge own">原创</span></div><div class="nh-desc">自研 macOS Touch Bar AI 面板与像素宠物的实践记录</div></a>
+  <a class="nh-card nh-featured" href="/2026/12/24/VibeGlossary/"><div class="nh-title">VibeGlossary：把技术黑话讲成人话<span class="nh-badge own">原创</span></div><div class="nh-desc">Vibe Coding 时代高频术语的通俗解释项目</div></a>
+  <a class="nh-card" href="/2025/10/28/ASGF/"><div class="nh-title">智能体安全治理实战框架<span class="nh-badge own">原创</span></div><div class="nh-desc">Agent 时代的安全治理思路（加密全文，含密码保护）</div></a>
+  <a class="nh-card" href="/2024/03/31/SecLLM/"><div class="nh-title">Framework of building SecLLM<span class="nh-badge own">原创</span></div><div class="nh-desc">安全垂直领域大模型的构建框架梳理</div></a>
+  <a class="nh-card" href="/2024/10/08/SecGPT1/"><div class="nh-title">SecGPT 基础知识（一）<span class="nh-badge own">原创</span></div><div class="nh-desc">网络安全大模型 SecGPT 系列学习笔记</div></a>
+  <a class="nh-card" href="/2024/03/08/FastGPT/"><div class="nh-title">本地大模型 + FastGPT 部署<span class="nh-badge own">原创</span></div><div class="nh-desc">基于本地模型搭建知识库问答框架的实操记录</div></a>
+  <a class="nh-card" href="/2025/01/15/MOE/"><div class="nh-title">混合专家模型（MoE）详解<span class="nh-badge own">原创</span></div><div class="nh-desc">MoE 架构原理与代表性工作解读</div></a>
+  <a class="nh-card" href="/2023/06/28/LLM/"><div class="nh-title">Large Language Model 漫谈<span class="nh-badge own">原创</span></div><div class="nh-desc">大语言模型基础概念与演进脉络</div></a>
+  <a class="nh-card" href="/2023/10/19/IntelligenceDefence/"><div class="nh-title">AI 驱动的网络空间防御体系<span class="nh-badge own">原创</span></div><div class="nh-desc">AI 在自动化网络防御中的应用思考</div></a>
+</div>
+</div>
+
+<div class="nh-sec" id="lib-sec">
+
+## 06 · 安全底层、靶场与长期有效的经典资料
+<p class="nh-note">只保留体系框架与原理型材料；2019 年的入门拼凑帖、过期 CS 教程与实验性脚本已不再收录。</p>
+<p class="nh-related">站内复盘：<a href="/categories/WriteUPs/JarvisOJ/">Jarvis OJ</a> ｜ <a href="/categories/WriteUPs/Vulnhub/">Vulnhub</a> ｜ <a href="/categories/WriteUPs/ROP-Emporium/">ROP Emporium</a> ｜ <a href="/tags/PWN/">PWN</a> ｜ <a href="/tags/Heap/">Heap</a></p>
+
+<div class="nh-grid">
+  <a class="nh-card" href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer"><div class="nh-title">MITRE ATT&CK</div><div class="nh-desc">全球通用的攻击战术与技术知识库矩阵</div></a>
+  <a class="nh-card" href="https://ctf-wiki.org/" target="_blank" rel="noopener noreferrer"><div class="nh-title">CTF Wiki</div><div class="nh-desc">持续维护的 CTF 综合知识库（PWN / Crypto / Web / Reverse）</div></a>
+  <a class="nh-card" href="https://docs.pwntools.com/" target="_blank" rel="noopener noreferrer"><div class="nh-title">pwntools 官方文档</div><div class="nh-desc">二进制利用脚本编写查 API 的一手来源</div></a>
+  <a class="nh-card" href="https://www.exploit-db.com/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Exploit Database</div><div class="nh-desc">OffSec 维护的公开 PoC / Exploit 归档库</div></a>
+  <a class="nh-card" href="https://ropemporium.com/" target="_blank" rel="noopener noreferrer"><div class="nh-title">ROP Emporium</div><div class="nh-desc">专项练习 ROP 构造与栈利用的经典靶场</div></a>
+  <a class="nh-card" href="https://pwnable.tw/" target="_blank" rel="noopener noreferrer"><div class="nh-title">pwnable.tw</div><div class="nh-desc">高质量二进制 PWN 闯关平台</div></a>
+  <a class="nh-card" href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Hack The Box</div><div class="nh-desc">综合渗透演练平台</div></a>
+  <a class="nh-card" href="https://pentesterlab.com/" target="_blank" rel="noopener noreferrer"><div class="nh-title">PentesterLab</div><div class="nh-desc">重原理的 Web 漏洞动手实验</div></a>
+  <a class="nh-card" href="https://www.leavesongs.com/PENETRATION/webshell-without-alphanum.html" target="_blank" rel="noopener noreferrer"><div class="nh-title">无字母数字 Webshell</div><div class="nh-desc">Phithon 经典文章：编码构造与绕过原理，不过时</div></a>
+  <a class="nh-card" href="https://blog.g0tmi1k.com/2011/08/basic-linux-privilege-escalation/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Basic Linux Privilege Escalation</div><div class="nh-desc">g0tmi1k 经典 Linux 提权枚举清单</div></a>
+</div>
+</div>
+
+<div class="nh-sec" id="lib-people">
+
+## 07 · 值得长期关注的作者与社区
+<p class="nh-note">信息源质量决定认知上限：少看算法投喂，主动订阅一手作者。</p>
+
+<div class="nh-grid">
+  <a class="nh-card" href="https://x.com/karpathy" target="_blank" rel="noopener noreferrer"><div class="nh-title">Andrej Karpathy<span class="nh-badge x">X</span></div><div class="nh-desc">前 OpenAI / Tesla AI 负责人，「Vibe Coding」提出者，技术判断力风向标</div></a>
+  <a class="nh-card" href="https://x.com/swyx" target="_blank" rel="noopener noreferrer"><div class="nh-title">swyx（Latent.Space 主理人）<span class="nh-badge x">X</span></div><div class="nh-desc">AI 工程与 Agent 生态最活跃的观察者与播客作者</div></a>
+  <a class="nh-card" href="https://x.com/dotey" target="_blank" rel="noopener noreferrer"><div class="nh-title">宝玉（@dotey）<span class="nh-badge x">X · 中文</span></div><div class="nh-desc">中文 AI 圈高质量的提示词、Claude Code 与工程实践分享</div></a>
+  <a class="nh-card" href="https://x.com/op7418" target="_blank" rel="noopener noreferrer"><div class="nh-title">歸藏（@op7418）<span class="nh-badge x">X · 中文</span></div><div class="nh-desc">AI 新产品、多模态与实用工具的一线实测与资讯速递</div></a>
+  <a class="nh-card" href="https://simonwillison.net/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Simon Willison's Weblog</div><div class="nh-desc">「提示注入（Prompt Injection）」命名者，几乎每天更新的一线 LLM 观察</div></a>
+  <a class="nh-card" href="https://xz.aliyun.com/" target="_blank" rel="noopener noreferrer"><div class="nh-title">先知社区</div><div class="nh-desc">高质量漏洞原理与安全研究长文</div></a>
+  <a class="nh-card" href="https://paper.seebug.org/" target="_blank" rel="noopener noreferrer"><div class="nh-title">Seebug Paper</div><div class="nh-desc">知道创宇旗下安全技术深度文章</div></a>
+  <a class="nh-card" href="https://bbs.pediy.com/" target="_blank" rel="noopener noreferrer"><div class="nh-title">看雪安全论坛</div><div class="nh-desc">二进制安全、逆向与系统底层老牌社区</div></a>
+</div>
+</div>

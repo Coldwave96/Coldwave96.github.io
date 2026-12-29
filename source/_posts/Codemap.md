@@ -1,10 +1,9 @@
 ---
 title: 古典密码对照
 date: 2019-11-07 00:31:18
-categories: 
-- Tools
-- Cryptography
-tags: 
+categories:
+- Security
+tags:
 - Encrypt
 ---
 最近在刷CTF密码学以及MISC的时候遇到一些古典的加密方式，下面是总结的一些古典加密方法对照表。

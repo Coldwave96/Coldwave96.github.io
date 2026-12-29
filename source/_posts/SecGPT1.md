@@ -2,10 +2,10 @@
 title: SecGPT 基础知识（一）
 date: 2024-10-08 21:58:36
 categories:
-- Theories
 - AI
 tags:
-- NLP
+- AI
+- LLM
 ---
 
 # 引言

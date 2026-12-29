@@ -2,8 +2,7 @@
 title: 2020 HW - 漏洞汇总
 date: 2020-10-10 10:54:18
 categories:
-- Vulnerabilities
-- WEB
+- Security
 tags:
 - RCE
 - SQL Injection

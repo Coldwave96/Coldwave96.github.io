@@ -2,11 +2,9 @@
 title: VibeGlossary：把技术黑话讲成人话
 date: 2026-12-24 23:50:00
 categories:
-- Tools
 - AI
 tags:
-- VibeCoding
-- 术语手册
+- AI
 - 开源
 ---
 

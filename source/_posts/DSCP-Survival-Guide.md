@@ -2,10 +2,10 @@
 title: DSCP Survival Guide
 date: 2020-05-08 17:06:26
 categories:
-- Tools
-- OCSP
+- Security
 tags:
 - Commands
+- OSCP
 ---
 # OSCP-Survival-Guide
 <pre>

@@ -2,12 +2,10 @@
 title: 智能防线：AI 驱动的网络空间防御体系
 date: 2023-10-19 10:50:23
 categories:
-- Theories
 - AI
 tags:
-- NLP
-- IA
-- GenAI
+- AI
+- LLM
 ---
 ## 引言
 

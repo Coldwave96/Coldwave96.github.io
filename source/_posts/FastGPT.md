@@ -3,10 +3,8 @@ title: 基于本地大模型的 FastGPT 框架部署
 date: 2024-03-08 23:27:35
 categories:
 - AI
-- Sites
 tags:
-- FastGPT
-- Docker Compose
+- Docker
 ---
 # 前言
 [FastGPT](https://fastgpt.in) 是一款强大的 LLM + RAG 解决方案，本文记录了基于本地大模型搭建 FastGPT 框架的过程。

@@ -2,10 +2,10 @@
 title: 智能体安全治理实战框架
 date: 2025-10-28 14:10:39
 categories:
-- Theories
 - AI
 tags:
-- NLP
+- AI
+- LLM
 password: Guoyulab@123
 ---
 

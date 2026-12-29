@@ -2,11 +2,10 @@
 title: URLNet - Learning a URL Representation with Deep Learning for Malicious URL Detection
 date: 2023-03-23 14:57:10
 categories:
-- Essay
-- Notes
+- AI
 tags:
-- NLP
-- Deep Learning
+- AI
+- Machine Learning
 ---
 
 ## Info

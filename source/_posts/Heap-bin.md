@@ -2,8 +2,7 @@
 title: 关于堆的bin结构的理解
 date: 2020-07-02 15:18:20
 categories:
-- Theories
-- Assembler
+- Binary
 tags:
 - PWN
 - Heap

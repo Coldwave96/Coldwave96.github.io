@@ -2,8 +2,7 @@
 title: 机器学习实现Webshell检测
 date: 2019-11-07 11:20:27
 categories:
-- Program
-- Python
+- AI
 tags:
 - Machine Learning
 - Webshell

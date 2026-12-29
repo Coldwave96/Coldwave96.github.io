@@ -5,7 +5,7 @@ categories:
 - WriteUPs
 - CTF
 tags:
-- NEST
+- CTF
 ---
 前几天参加了由[网络内生安全试验场](https://nest.ichunqiu.com/)（Network Endogens Security Testbed，NEST）举办的CTF答题夺旗赛（第三季）。题目整体比较简单，简单的写一下WriteUPs。
 

@@ -2,10 +2,9 @@
 title: WVS与Arachni对比实验
 date: 2019-11-06 16:33:40
 categories:
-- Tools
-- Penetration Test
+- Security
 tags:
-- Scan
+- Pentest
 ---
 ## 实验目的  
 

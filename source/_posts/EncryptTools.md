@@ -2,8 +2,7 @@
 title: 勒索病毒解密工具汇总
 date: 2019-11-11 11:20:38
 categories:
-- Tools
-- Cryptography
+- Security
 tags:
 - Encrypt
 ---

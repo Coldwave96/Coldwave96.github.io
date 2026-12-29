@@ -2,8 +2,7 @@
 title: 堆溢出漏洞小结
 date: 2020-07-07 16:49:57
 categories:
-- Theories
-- Assembler
+- Binary
 tags:
 - PWN
 - Heap

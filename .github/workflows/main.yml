@@ -1,14 +1,19 @@
 name: Hexo
 
-# 触发条件：push 到 hexo 分支后触发
+# 触发条件：push 到 hexo 分支后触发（也支持手动重跑）
 on:
   push:
     branches:
       - hexo
+  workflow_dispatch:
+
+# 并发互斥：连续推送时取消旧构建，保证线上永远是最后一次提交
+concurrency:
+  group: hexo-pages
+  cancel-in-progress: true
 
 env:
   TZ: Asia/Shanghai
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 permissions:
   contents: write
@@ -17,6 +22,7 @@ jobs:
   blog-cicd:
     name: Hexo blog build & deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout codes
@@ -25,29 +31,57 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: '22'
           cache: npm
 
       - name: Install Hexo dependencies
-        run: |
-          npm install -g hexo-cli
-
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
-
-          npm install hexo-blog-encrypt
-          npm un hexo-renderer-marked --save
-          npm un hexo-renderer-kramed --save
-          npm un hexo-math --save
-          npm i @upupming/hexo-renderer-markdown-it-plus --save
+        run: npm ci
 
       - name: Generate files
         run: |
-          hexo clean
-          hexo generate
+          npm run clean
+          npm run build
+
+      - name: Verify build output
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          function walk(dir) {
+            return fs.readdirSync(dir).flatMap(name => {
+              const full = path.join(dir, name);
+              return fs.statSync(full).isDirectory() ? walk(full) : [full];
+            });
+          }
+
+          const htmlFiles = walk('public').filter(f => f.endsWith('.html'));
+          const badFiles = htmlFiles.filter(f => {
+            const fd = fs.openSync(f, 'r');
+            const buf = Buffer.alloc(512);
+            const n = fs.readSync(fd, buf, 0, 512, 0);
+            fs.closeSync(fd);
+            return !buf.toString('utf8', 0, n).toLowerCase().includes('<!doctype html');
+          });
+          const postCount = fs.readdirSync('source/_posts').filter(f => f.endsWith('.md')).length;
+
+          if (badFiles.length > 0) {
+            console.error(`发现 ${badFiles.length} 个空文件或非 HTML 内容文件：`, badFiles.slice(0, 10));
+            process.exit(1);
+          }
+          if (htmlFiles.length < postCount + 10) {
+            console.error(`HTML 数量异常：${htmlFiles.length}（文章数 ${postCount}）`);
+            process.exit(1);
+          }
+
+          const tagHtml = fs.readFileSync('public/tags/index.html', 'utf8');
+          const catHtml = fs.readFileSync('public/categories/index.html', 'utf8');
+          if (!tagHtml.includes('tag-cloud-tags') || !catHtml.includes('category-lists')) {
+            console.error('标签云或分类列表未正确渲染');
+            process.exit(1);
+          }
+          console.log(`构建校验通过：${htmlFiles.length} 个 HTML，无空文件，标签/分类页正常。`);
+          EOF
 
       - name: Deploy Hexo blog
         run: |

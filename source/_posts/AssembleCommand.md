@@ -2,12 +2,10 @@
 title: 汇编指令长度
 date: 2020-05-01 12:19:01
 categories:
-- Tools
-- Assembler
+- Binary
 tags:
 - PWN
 - Reverse
-- Updating
 ---
 不断完善中！！！
 

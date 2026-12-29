@@ -2,8 +2,7 @@
 title: Linux内存映射机制
 date: 2020-06-22 17:03:22
 categories:
-- Theories
-- Assembler
+- Binary
 tags:
 - PWN
 ---

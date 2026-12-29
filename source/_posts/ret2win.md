@@ -3,7 +3,7 @@ title: ROP Emporium の ret2win
 date: 2020-05-19 11:12:40
 categories:
 - WriteUPs
-- ROP Emprium
+- ROP Emporium
 tags:
 - PWN
 - ROP

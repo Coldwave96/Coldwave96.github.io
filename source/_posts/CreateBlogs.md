@@ -1,11 +1,9 @@
 ---
 title: Hexo + Github搭建免费个人博客
 date: 2019-11-06 11:25:28
-categories: 
-- Miscellaneous
-- Sites
+categories:
+- Misc
 tags:
-- Blogs
 - Hexo
 ---
 &#160; &#160; &#160; &#160;[Github](https://github.com)是收到广大程序猿追捧的网站，各种源码资源应有尽有。[Hexo](https://hexo.io)是一款轻量级的Blog框架，安装和配置都很简单。两者结合即可搭建属于自己的免费博客，省时省力，既不用花钱买VPS，也不用花时间维护，这是属于白嫖党的胜利。

@@ -2,8 +2,7 @@
 title: ret2libc && Lazy Binding
 date: 2020-05-19 23:13:03
 categories:
-- Theories
-- Assembler
+- Binary
 tags:
 - PWN
 - ROP

@@ -6,7 +6,6 @@ categories:
 - JarvisOJ
 tags:
 - PWN
-- 61DCTF
 - Stack
 ---
 ## Introduction

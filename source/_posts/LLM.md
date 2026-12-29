@@ -2,10 +2,10 @@
 title: Large Language Model (LLM) 漫谈
 date: 2023-06-28 17:53:28
 categories:
-- Theories
 - AI
 tags:
-- NLP
+- AI
+- LLM
 ---
 ## 前言
 

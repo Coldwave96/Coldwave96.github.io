@@ -2,10 +2,8 @@
 title: 将Hexo从Windows迁移到Mac上的踩坑教学
 date: 2020-05-01 11:36:13
 categories:
-- Miscellaneous
-- Sites
+- Misc
 tags:
-- Blogs
 - Hexo
 ---
 我终于换MAC了！！！我终于换MAC了！！！我终于换MAC了！！！

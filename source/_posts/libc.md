@@ -2,8 +2,7 @@
 title: libc && glibc && glib 杂谈
 date: 2020-06-19 15:46:47
 categories:
-- Theories
-- Assembler
+- Binary
 tags:
 - PWN
 - Reverse

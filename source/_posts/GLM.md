@@ -2,10 +2,10 @@
 title: GLM - General Language Model Pre-training with Autoregressive Blank Infilling
 date: 2023-03-21 16:33:44
 categories:
-- Essay
-- Notes
+- AI
 tags:
-- NLP
+- AI
+- LLM
 ---
 
 ## Info

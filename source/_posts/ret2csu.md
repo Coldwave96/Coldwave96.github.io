@@ -3,7 +3,7 @@ title: ROP Emporium の ret2csu
 date: 2020-06-15 17:00:29
 categories:
 - WriteUPs
-- ROP Emprium
+- ROP Emporium
 tags:
 - PWN
 - ROP

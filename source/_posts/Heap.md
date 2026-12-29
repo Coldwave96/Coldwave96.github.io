@@ -2,8 +2,7 @@
 title: 堆溢出入门基础知识
 date: 2020-06-30 15:08:39
 categories:
-- Theories
-- Assembler
+- Binary
 tags:
 - PWN
 - Heap

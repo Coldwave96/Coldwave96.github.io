@@ -2,8 +2,7 @@
 title: Routing in P2P Overlay Networks
 date: 2021-09-17 20:53:07
 categories:
-- Security Framework
-- P2P
+- Security
 tags:
 - Routing
 - Peer-to-Peer

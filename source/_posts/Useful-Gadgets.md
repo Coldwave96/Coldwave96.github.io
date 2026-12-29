@@ -2,8 +2,7 @@
 title: ret2csu - 万能Gadgets
 date: 2020-06-15 16:09:23
 categories:
-- Theories
-- Assembler
+- Binary
 tags:
 - PWN
 - ROP

@@ -2,13 +2,11 @@
 title: 常用GDB指令
 date: 2020-05-01 12:30:35
 categories:
-- Tools
-- Assembler
+- Binary
 tags:
 - PWN
 - Reverse
 - Commands
-- Updating
 ---
 不断完善中！！！
 

@@ -2,10 +2,9 @@
 title: 基于深度神经网络的Webshell静态检测
 date: 2024-02-22 14:40:08
 categories:
-- Program
-- Python
+- AI
 tags:
-- NLP
+- AI
 - Webshell
 ---
 ## 背景

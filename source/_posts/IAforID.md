@@ -2,12 +2,10 @@
 title: 智能实体在网络空间自动化防御系统中的应用
 date: 2023-11-13 15:07:36
 categories:
-- Theories
 - AI
 tags:
-- NLP
-- IA
-- GenAI
+- AI
+- LLM
 ---
 
 ## 引言

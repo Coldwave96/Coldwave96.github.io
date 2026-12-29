@@ -2,8 +2,7 @@
 title: 机器学习实现恶意URL检测
 date: 2019-11-08 14:17:02
 categories:
-- Program
-- Python
+- AI
 tags:
 - Machine Learning
 - Malicious URL

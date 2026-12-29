@@ -2,8 +2,7 @@
 title: Unlink原理和简单利用
 date: 2020-07-01 17:07:06
 categories:
-- Theories
-- Assembler
+- Binary
 tags:
 - PWN
 - Heap
