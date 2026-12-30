@@ -1,6 +1,7 @@
 ---
 title: BarPilot：给 Touch Bar 装上 AI，顺便养几只像素宠物
 date: 2026-12-29 22:44:28
+updated: 2026-12-30 10:58:57
 categories:
 - AI
 tags:
@@ -32,7 +33,7 @@ tags:
 
 <!-- more -->
 
-> **版本说明（2026-12-30 更新至 v0.2.1）**：文章初稿发出去没多久，我又没忍住连着肝了 `v0.2.0` 和 `v0.2.1`——`v0.2.1` 提交时间已经是凌晨两点四十几分，风扇为此又多咆哮了几分钟。新版里宠物从「状态指示器」升级成了真正能互动、有天气背景、能戴徽章的小家伙；默认触控栏布局也重新收敛过。下文已全部按 **v0.2.1** 的实际代码与默认预设核对更新，配图若与最新默认栏略有出入会在图下注明。
+> **版本说明（当前对应正式版 v0.2.1）**：文章初稿发出去没多久，我又没忍住连着肝了 `v0.2.0` 和 `v0.2.1`——`v0.2.1` 首次提交已经是凌晨两点四十几分，风扇为此又多咆哮了几分钟（当天上午又补上了 `Info.plist` 里的 `0.2.1` 版本号并重新触发发布）。新版里宠物从「状态指示器」升级成了真正能互动、有天气背景、能戴徽章的小家伙；默认触控栏布局也重新收敛过；GitHub Actions 也精简成了只跑发布流程。下文已全部按 **v0.2.1** 的实际代码、`Info.plist` 与默认预设逐项核对更新，配图若与最新默认栏略有出入会在图下注明。
 
 - 源码：[github.com/Coldwave96/BarPilot](https://github.com/Coldwave96/BarPilot)
 - 发布页：[GitHub Releases](https://github.com/Coldwave96/BarPilot/releases)
@@ -41,7 +42,7 @@ tags:
 <center>
     <img src="/img/BarPilot/hero-touchbar-pets.png" width="850" alt="BarPilot 触控栏布局预览与 6 款原创像素宠物">
 </center>
-<p align="center"><small>图：v0.2.0 时期绘制的布局预览图（右上角标注了版本号），6 款像素宠物造型没变；v0.2.1 的默认按钮排布见下文表格，以代码里的预设为准。</small></p>
+<p align="center"><small>图：布局与 6 款像素宠物总览（配图右上角是初版留下的旧版本标注，当前正式版为 v0.2.1，按钮排布以下方默认布局表和代码预设为准）。</small></p>
 
 ## BarPilot 是什么
 
@@ -69,7 +70,7 @@ BarPilot 就是围绕这三件事做的，最新版还顺手把 Pock 停更后�
 
 关于老读者熟悉的几个按钮，交代一下去向，免得大家装完新包找不着：
 
-- `v0.2.1` 默认栏**精简掉了 `总结`、`Commit Msg`、终端专属 `解释报错`、`静音键` 和 `锁屏键`**——倒不是功能删了，而是默认栏空间有限，给 Dock 和键盘背光滑块让了位置。
+- `v0.2.1` 默认栏**精简掉了 `总结`、`Commit Msg`、`解释报错`（原 VS Code 和终端里那几颗）、`静音键` 和 `锁屏键`**，同时把原来的 `解释代码` 泛化成了 `解释`——倒不是功能删了，而是默认栏空间有限，给 Dock 和键盘背光滑块让了位置。
 - 这些组件全都还在：自定编辑器里一共备了 **45 种可拖拽组件**（含 `mute` 静音键、`lockScreen` 锁屏键、`battery`、`cpu`、`bluetoothBattery` / `airpodsBattery` 蓝牙电量、`music`、`pomodoro`、`dnd` 勿扰等），`aiAction` 也照常支持 `matchAppId`（正则匹配前台 App 的 Bundle ID）和自定义提示词。
 - 想改布局按 `⌘K` 打开「自定触控栏编辑器」拖一拖就行；想改提示词或加 `matchAppId` 按钮，可以直接在编辑器窗口里点 **`Edit Preset File…`** 打开你的用户配置 **`~/Library/Application Support/BarPilot/items.json`**（不用去改 App 包里的 `defaultPreset.json` 模板），保存会自动备份原文件并触发重载，也可以按 `⌘R` 手动重新加载。
 
@@ -288,7 +289,11 @@ BarPilot 支持 **macOS 12+**，提供同时包含 Intel `x86_64` 和 Apple Sili
 
 前往 [GitHub Releases](https://github.com/Coldwave96/BarPilot/releases) 下载最新版本的 `BarPilot-<version>-universal.dmg`（也有单独的 `.zip` 包），把 `BarPilot.app` 拖进 `/Applications`。
 
-项目已经配好了 **Release 自动发布流水线**：推送版本标签（如 `git tag v0.2.1 && git push origin v0.2.1`）或手动触发 `Release` 工作流后，GitHub Actions 会先跑单元测试和图标目录检查，通过后自动打包 Universal DMG、ZIP 并生成 **`SHA256SUMS.txt`** 哈希校验文件上传到 Releases。下载后可以用 `shasum -a 256 -c SHA256SUMS.txt` 核对文件完整性。
+项目配好了 **Release 自动发布流水线**，仓库里只保留 `Release` 这一个 GitHub Actions 工作流（日常编译和单元测试在本地完成，不再单独跑 `Build and test`）。推送版本标签（如 `git tag v0.2.1 && git push origin v0.2.1`）或手动触发 `Release` 工作流后，会按下面的顺序执行：
+
+1. **先校验版本一致性**：标签里的版本号必须与 `BarPilot/Info.plist` 的 `CFBundleShortVersionString` 完全一致（`v0.2.1` 对应 `0.2.1`），不一致几秒内直接报错退出，不白跑后面的测试和编译。
+2. **图标目录检查 + 单元测试**：都通过后再进入正式构建。
+3. **打包并发布**：构建 Universal（`arm64` + `x86_64`）包并校验双架构，打出 DMG、ZIP 并生成 **`SHA256SUMS.txt`** 哈希校验文件上传到 Releases。下载后可以用 `shasum -a 256 -c SHA256SUMS.txt` 核对文件完整性。
 
 需要说明一下：目前的构建是 **ad-hoc 自签名**的，没有走苹果开发者证书公证。如果拖进去后 macOS 弹窗提示无法打开或来自身份不明的开发者，在终端执行一次下面这行命令清掉隔离属性即可：
 
@@ -320,7 +325,7 @@ cd BarPilot
 3. **接上终端和 Agent**：去菜单栏护目镜图标 →「复制钩子 ▸」，或者在 `$ hooks` 页面复制 zsh 配置行和对应 Agent 的 JSON 块，合并到 `~/.zshrc`、`~/.claude/settings.json` 等对应文件里。复制时脚本已经自动就位了。
 4. **挑一只顺眼的宠物**：菜单栏 →「电子宠物 ▸」里挨个看看像素预览，喜欢安静换柴犬，喜欢一直动的选锦鲤或老鹰；摸它一下解锁爱心徽章，戴上蓝牙耳机去「电子宠物 → 显示蓝牙音频输出」把耳机小图标点亮。
 
-另外，项目里目前共有 **107 个单元测试方法**（`BarPilotTests/` 目录下实测统计；README 里写的 96 项还没来得及改），覆盖宠物漫游状态机与徽章解锁、AI 客户端与流式解析、钥匙串存取、StatusBus 多源仲裁与进程退出清理、音量/滑块联动、预设文档解析、本地化与图标库。想自己跑一遍的话（沿用 CI 里的免签名跑法）：
+另外，项目里目前共有 **107 个单元测试方法**（`BarPilotTests/` 目录下实测统计），覆盖宠物漫游状态机与徽章解锁、AI 客户端与流式解析、钥匙串存取、StatusBus 多源仲裁与进程退出清理、音量/滑块联动、预设文档解析、本地化与图标库。想自己跑一遍的话（与 `Release` 工作流一致的免签名跑法）：
 
 ```bash
 xcodebuild test -project BarPilot.xcodeproj -scheme BarPilot -configuration Debug \
