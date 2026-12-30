@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="description" content="BarPilot：给 Touch Bar 装上 AI，顺便养几只像素宠物"><meta name="keywords" content="AI,macOS,TouchBar,开源"><meta name="author" content="ColdSnap"><meta name="copyright" content="ColdSnap"><title>BarPilot：给 Touch Bar 装上 AI，顺便养几只像素宠物 | ColdSnap の Blog</title><link rel="shortcut icon" href="/favicon.ico"><link rel="stylesheet" href="/css/index.css?version=1.8.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css?version=1.8.2"><meta name="format-detection" content="telephone=no"><meta http-equiv="x-dns-prefetch-control" content="on"><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><script src="https://v1.hitokoto.cn/?encode=js&amp;charset=utf-8&amp;select=.footer_custom_text" defer></script><script>var GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"search.xml","languages":{"hits_empty":"找不到您查询的内容:${query}"}},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  hexoVersion: '6.3.0'
+} </script><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="ColdSnap の Blog" type="application/atom+xml">
+</head><body><canvas class="fireworks"></canvas><i class="fa fa-arrow-right" id="toggle-sidebar" aria-hidden="true"></i><div id="sidebar" data-display="true"><div class="toggle-sidebar-info text-center"><span data-toggle="切换文章详情">切换站点概览</span><hr></div><div class="sidebar-toc"><div class="sidebar-toc__title">目录</div><div class="sidebar-toc__progress"><span class="progress-notice">你已经读了</span><span class="progress-num">0</span><span class="progress-percentage">%</span><div class="sidebar-toc__progress-bar"></div></div><div class="sidebar-toc__content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text"> 前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#barpilot-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">2.</span> <span class="toc-text"> BarPilot 是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%87%8D%E6%96%B0%E6%8E%92%E5%B8%83%E7%9A%84%E8%A7%A6%E6%8E%A7%E6%A0%8Fai-%E4%B8%8E-dock-%E5%85%B1%E5%AD%98%E7%9A%84%E7%BB%88%E7%AB%AF%E9%9D%A2%E6%9D%BF"><span class="toc-number">3.</span> <span class="toc-text"> 重新排布的触控栏：AI 与 Dock 共存的终端面板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%BB%E5%9C%A8-touch-bar-%E4%B8%8A%E7%9A%84%E5%85%AD%E5%8F%AA%E5%83%8F%E7%B4%A0%E5%AE%A0%E7%89%A9"><span class="toc-number">4.</span> <span class="toc-text"> 养在 Touch Bar 上的六只像素宠物</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%AD%E6%AC%BE%E7%BA%AF%E4%BB%A3%E7%A0%81%E7%BB%98%E5%88%B6%E7%9A%84-1616-%E5%83%8F%E7%B4%A0%E8%A7%92%E8%89%B2"><span class="toc-number">4.1.</span> <span class="toc-text"> 六款纯代码绘制的 16×16 像素角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%B3%E5%93%AA%E5%84%BF%E5%B0%B1%E5%8E%BB%E5%93%AA%E5%84%BF%E6%91%B8%E6%9C%AC%E4%BD%93%E6%89%8D%E7%BB%99%E6%91%B8%E5%A4%B4"><span class="toc-number">4.2.</span> <span class="toc-text"> 戳哪儿就去哪儿，摸本体才给摸头</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%83%8F%E7%B4%A0%E5%B0%8F%E7%AA%9D%E8%B7%9F%E7%9D%80%E5%A4%A9%E6%B0%94%E4%B8%8B%E9%9B%A8%E4%B8%8B%E9%9B%AA%E4%BD%86%E4%B8%8D%E5%81%B7%E5%81%B7%E8%81%94%E7%BD%91"><span class="toc-number">4.3.</span> <span class="toc-text"> 像素小窝：跟着天气下雨下雪，但不偷偷联网</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9B%B6%E5%8E%8B%E5%8A%9B%E5%BE%BD%E7%AB%A0%E5%85%BB%E5%AE%A0%E7%89%A9%E6%9C%80%E6%80%95%E5%8F%98%E6%88%90%E6%89%93%E5%8D%A1%E4%B8%8A%E7%8F%AD"><span class="toc-number">4.4.</span> <span class="toc-text"> 零压力徽章：养宠物最怕变成打卡上班</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%93%9D%E7%89%99%E8%80%B3%E6%9C%BA%E5%B0%8F%E6%A0%87%E8%AE%B0%E4%B8%80%E7%9C%BC%E7%9F%A5%E9%81%93%E5%A3%B0%E9%9F%B3%E5%8E%BB%E5%93%AA%E4%BA%86"><span class="toc-number">4.5.</span> <span class="toc-text"> 蓝牙耳机小标记：一眼知道声音去哪了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%8E%E5%8F%B0%E6%9C%89%E4%BB%BB%E5%8A%A1%E6%97%B6%E5%A4%9A%E4%BB%BB%E5%8A%A1%E8%A7%92%E6%A0%87-%E6%A8%AA%E6%BB%91%E5%88%87%E6%8D%A2%E4%B8%8E%E4%B8%93%E5%B1%9E%E6%94%B6%E5%B7%A5%E5%BD%A9%E8%9B%8B"><span class="toc-number">4.6.</span> <span class="toc-text"> 后台有任务时：多任务角标、横滑切换与专属收工彩蛋</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E9%94%AE-ai-%E5%8A%A8%E4%BD%9C%E9%80%89%E4%B8%AD%E5%8D%B3%E9%97%AE%E4%B8%8D%E7%A2%B0%E4%BD%A0%E7%9A%84%E5%89%AA%E8%B4%B4%E6%9D%BF"><span class="toc-number">5.</span> <span class="toc-text"> 一键 AI 动作：选中即问，不碰你的剪贴板</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A2%84%E7%BD%AE%E6%8C%89%E9%92%AE%E6%B6%A6%E8%89%B2-%E6%82%84%E6%82%84%E5%8F%98%E6%88%90%E4%BA%86prompt-%E6%94%B9%E9%80%A0%E5%99%A8"><span class="toc-number">5.1.</span> <span class="toc-text"> 预置按钮：润色 悄悄变成了「Prompt 改造器」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%93%E5%85%A5%E8%AF%BB%E5%8F%96%E5%8F%AA%E8%AF%BB%E4%B8%8D%E4%B9%B1%E5%8A%A8%E6%88%91%E7%9A%84%E5%89%AA%E8%B4%B4%E6%9D%BF"><span class="toc-number">5.2.</span> <span class="toc-text"> 输入读取：只读，不乱动我的剪贴板</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E4%B8%8E-keybyok%E5%AD%98%E8%BF%9B%E9%92%A5%E5%8C%99%E4%B8%B2"><span class="toc-number">5.3.</span> <span class="toc-text"> 模型与 Key：BYOK，存进钥匙串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%93%E6%9E%9C%E5%B1%95%E7%A4%BA%E9%80%89%E5%8C%BA%E6%97%81%E8%BE%B9%E7%9A%84%E7%BB%88%E7%AB%AF%E5%B0%8F%E7%AA%97"><span class="toc-number">5.4.</span> <span class="toc-text"> 结果展示：选区旁边的终端小窗</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#status-bus-%E4%B8%8E%E9%92%A9%E5%AD%90%E8%AE%A9%E5%AE%A0%E7%89%A9%E6%9B%BF%E6%88%91%E7%9B%AF%E7%9D%80-agent-%E5%B9%B2%E6%B4%BB"><span class="toc-number">6.</span> <span class="toc-text"> Status Bus 与钩子：让宠物替我盯着 Agent 干活</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%83%8C%E5%90%8E%E7%9A%84%E5%8E%9F%E7%90%86%E4%B8%80%E6%9D%A1%E6%9C%AC%E5%9C%B0-unix-socket-%E5%A4%9A%E6%BA%90%E4%BB%BB%E5%8A%A1%E9%98%9F%E5%88%97"><span class="toc-number">6.1.</span> <span class="toc-text"> 背后的原理：一条本地 Unix Socket + 多源任务队列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%85%E7%BD%AE%E9%92%A9%E5%AD%90%E6%94%AF%E6%8C%81-zsh%E4%BB%A5%E5%8F%8A%E4%B8%89%E5%AE%B6%E4%B8%BB%E6%B5%81-coding-agent"><span class="toc-number">6.2.</span> <span class="toc-text"> 内置钩子：支持 zsh，以及三家主流 Coding Agent</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%83%B3%E8%87%AA%E5%B7%B1%E6%8E%A5%E5%88%AB%E7%9A%84%E4%BB%BB%E5%8A%A1%E4%B9%9F%E5%BE%88%E7%AE%80%E5%8D%95"><span class="toc-number">6.3.</span> <span class="toc-text"> 想自己接别的任务也很简单</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E8%A3%85%E4%B8%8A%E8%AF%95%E8%AF%95"><span class="toc-number">7.</span> <span class="toc-text"> 怎么装上试试</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%80%E4%B8%8B%E8%BD%BD-dmg"><span class="toc-number">7.1.</span> <span class="toc-text"> 方式一：下载 DMG</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E5%BC%8F%E4%BA%8C%E6%9C%AC%E5%9C%B0%E7%BC%96%E8%AF%91%E5%AE%89%E8%A3%85"><span class="toc-number">7.2.</span> <span class="toc-text"> 方式二：本地编译安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%89%93%E5%BC%80%E7%9A%84-4-%E6%AD%A5%E4%B8%8A%E6%89%8B"><span class="toc-number">7.3.</span> <span class="toc-text"> 第一次打开的 4 步上手</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="toc-number">8.</span> <span class="toc-text"> 写在最后</span></a></li></ol></div></div><div class="author-info hide"><div class="author-info__avatar text-center"><img src="/img/avatar.png"></div><div class="author-info__name text-center">ColdSnap</div><div class="author-info__description text-center">Welcome to ColdSnap の Blog</div><div class="follow-button"><a target="_blank" rel="noopener" href="https://github.com/Coldwave96">Follow Me</a></div><hr><div class="author-info-articles"><a class="author-info-articles__archives article-meta" href="/archives"><span class="pull-left">文章</span><span class="pull-right">94</span></a><a class="author-info-articles__tags article-meta" href="/tags"><span class="pull-left">标签</span><span class="pull-right">37</span></a><a class="author-info-articles__categories article-meta" href="/categories"><span class="pull-left">分类</span><span class="pull-right">12</span></a></div><hr><div class="author-info-links"><div class="author-info-links__title text-center">Links</div><a class="author-info-links__name text-center" href="https://coldwave96.github.io/VibeGlossary/">Vibe Glossary</a></div></div></div><div id="content-outer"><div id="top-container" style="background-image: url(/img/background.jpg)"><div id="page-header"><span class="pull-left"> <a id="site-name" href="/">ColdSnap の Blog</a></span><i class="fa fa-bars toggle-menu pull-right" aria-hidden="true"></i><span class="pull-right menus">   <a class="site-page" href="/">Home</a><a class="site-page" href="/archives">Archives</a><a class="site-page" href="/tags">Tags</a><a class="site-page" href="/categories">Categories</a><a class="site-page" href="/Library">Library</a><a class="site-page" href="/Tools">Tools</a><a class="site-page" href="/about">About</a></span><span class="pull-right"><a class="site-page social-icon search"><i class="fa fa-search"></i><span> 搜索</span></a></span></div><div id="post-info"><div id="post-title">BarPilot：给 Touch Bar 装上 AI，顺便养几只像素宠物</div><div id="post-meta"><time class="post-meta__date"><i class="fa fa-calendar" aria-hidden="true"></i> 2026-12-29</time><span class="post-meta__separator">|</span><i class="fa fa-inbox post-meta__icon" aria-hidden="true"></i><a class="post-meta__categories" href="/categories/AI/">AI</a><div class="post-meta-wordcount"><span>字数总计: </span><span class="word-count">8.1k</span><span class="post-meta__separator">|</span><span>阅读时长: 25 分钟</span></div></div></div></div><div class="layout" id="content-inner"><article id="post"><div class="article-container" id="post-content"><h2 id="前言"><a class="markdownIt-Anchor" href="#前言"></a> 前言</h2>
+<p>我手里这台深空灰的 MacBook Pro，放在今天看多少有点「时代遗孤」的气质：<strong>第一代 16 英寸 MacBook Pro（2019 款）</strong>，同时也是 <strong>Intel MacBook Pro 时代的末代选手、最后一批搭载 Intel 芯片的 MacBook Pro</strong>。</p>
+<p>它是一台真正承上启下的机器：上一代被群嘲的蝴蝶键盘在它身上换回剪刀式妙控键盘，实体 <code>Esc</code> 键光荣回归，但苹果又固执地保留了那条窄窄的 Touch Bar——一手实体键、一手触控条，物理与激进方案同框，像极了那个时期苹果自己也没想太明白的状态。</p>
+<p>但我确实喜欢它的设计。一体成型的铝合金机身线条干净利落，当年收窄边框后那块 16 英寸视网膜屏看着依然通透舒服，Touch Bar 本身息着屏时像一道嵌在键盘上方的黑玉饰条。不夸张地说，每次掀开屏幕看到这条细长的玻璃条，我还是会觉得好看。</p>
+<p>只可惜，好看的代价由我的手掌和耳朵来扛：</p>
+<ul>
+<li><strong>轻微负载就发烫</strong>：开十几个浏览器标签页，再跑个编译，掌托位置很快从「温热」进化到「暖手宝」。冬天不用开暖气，夏天只想给它铺冰袋。</li>
+<li><strong>咆哮的风扇</strong>：风扇一旦转起来，那动静不像笔记本电脑，更像工位上停了架准备起飞的直升机，隔壁同事隔着耳机都能听见。</li>
+<li><strong>出门必带扩展坞的痛</strong>：四个雷雳 3（USB-C）接口走天下，桌面上看确实极简高级；直到你想插个 U 盘、接个 HDMI 投屏、读张 SD 卡，才发现没带那块「八爪鱼」扩展坞就跟没带钥匙出门一样——到了会议室只能对着投影仪面面相觑。</li>
+</ul>
+<p>后来苹果转身拥抱 Apple Silicon，Touch Bar 逐渐被边缘化，最后干脆从 MacBook Pro 产品线上撤掉了。我以前一直用 Pock 把 Dock 搬到 Touch Bar 上，结果 Pock 也停更了，跟着新系统升级陆续出现各种毛病。眼看着这条细长的玻璃条从「下一代交互」变成「苹果不想提的黑历史」，我这台老 MacBook Pro 却还没打算退役。</p>
+<p>于是我在开源项目 <a target="_blank" rel="noopener" href="https://github.com/Toxblh/MTMR">MTMR</a>（MIT License）的基础上深度二次开发，写了 <strong>BarPilot</strong>：一个终端 / CLI 美学、能养像素宠物、能一键调用 AI、还能替我盯着 AI Coding Agent 干活的 Touch Bar 工具。</p>
+<p>别人起飞靠发动机，我这台机器起飞靠风扇——那总得有个飞行员吧？这就是 <strong>BarPilot</strong> 名字的由来，菜单栏图标和默认宠物也都戴上了护目镜。</p>
+<span id="more"></span>
+<blockquote>
+<p><strong>版本说明（当前对应正式版 v0.2.1）</strong>：文章初稿发出去没多久，我又没忍住连着肝了 <code>v0.2.0</code> 和 <code>v0.2.1</code>——<code>v0.2.1</code> 首次提交已经是凌晨两点四十几分，风扇为此又多咆哮了几分钟（当天上午又补上了 <code>Info.plist</code> 里的 <code>0.2.1</code> 版本号并重新触发发布）。新版里宠物从「状态指示器」升级成了真正能互动、有天气背景、能戴徽章的小家伙；默认触控栏布局也重新收敛过；GitHub Actions 也精简成了只跑发布流程。下文已全部按 <strong>v0.2.1</strong> 的实际代码、<code>Info.plist</code> 与默认预设逐项核对更新，配图若与最新默认栏略有出入会在图下注明。</p>
+</blockquote>
+<ul>
+<li>源码：<a target="_blank" rel="noopener" href="https://github.com/Coldwave96/BarPilot">github.com/Coldwave96/BarPilot</a></li>
+<li>发布页：<a target="_blank" rel="noopener" href="https://github.com/Coldwave96/BarPilot/releases">GitHub Releases</a></li>
+<li>上游项目：<a target="_blank" rel="noopener" href="https://github.com/Toxblh/MTMR">Toxblh/MTMR</a></li>
+</ul>
+<center>
+    <img src="/img/BarPilot/hero-touchbar-pets.png" width="850" alt="BarPilot 触控栏布局预览与 6 款原创像素宠物">
+</center>
+<p align="center"><small>图：布局与 6 款像素宠物总览（配图右上角是初版留下的旧版本标注，当前正式版为 v0.2.1，按钮排布以下方默认布局表和代码预设为准）。</small></p>
+<h2 id="barpilot-是什么"><a class="markdownIt-Anchor" href="#barpilot-是什么"></a> BarPilot 是什么</h2>
+<p>一句话概括：<strong>BarPilot 是一个基于 MTMR 深度定制的 macOS Touch Bar 效率工具，MIT 开源，macOS 12+ 可用，同时提供 Intel <code>x86_64</code> 与 Apple Silicon <code>arm64</code> 的 Universal 通用构建。</strong></p>
+<p>它没有去模仿 macOS 原生的拟物风，而是把整条 Touch Bar 做成了一个小型终端驾驶舱：背景是 <code>#0D1117</code> 深色画布，面板是 <code>#161B22</code> 配 <code>1px</code> 细框线，主色调用荧光绿 <code>#3FB950</code>，再点缀琥珀色 <code>#D29922</code>，文字统一用等宽字体。跟我的终端配色是一家人，放在 Touch Bar 上看着非常顺眼。</p>
+<p>写它主要想解决我自己的三个痛点：</p>
+<ol>
+<li><strong>Touch Bar 沦为高级装饰品</strong>：系统自带的控件逻辑经常「切 App 就给我乱变」，原来顺手的第三方方案又停更了。我还挺喜欢摸触控条的，不想被迫回去摸键盘上的 F 键区。</li>
+<li><strong>调 AI 的操作链太碎</strong>：选中一段英文、一段报错或者几行代码想让 AI 看一眼，传统流程是 <code>⌘C</code> → 切窗口/唤起聊天软件 → 粘贴 → 等输出 → 复制 → 切回来。不但打断思路，还顺手把剪贴板里原本的东西冲掉了。</li>
+<li><strong>AI Coding Agent 是个「注意力黑洞」</strong>：让 Claude Code 或 Codex 在后台跑任务，我切去浏览器查个资料，过十分钟回来一看——它要么卡在那里等我批权限干瞪眼，要么早就跑完或者报错了，只有我自己毫不知情。</li>
+</ol>
+<p>BarPilot 就是围绕这三件事做的，最新版还顺手把 Pock 停更后我最想念的「触控栏上的 Dock」塞回了默认布局。</p>
+<h2 id="重新排布的触控栏ai-与-dock-共存的终端面板"><a class="markdownIt-Anchor" href="#重新排布的触控栏ai-与-dock-共存的终端面板"></a> 重新排布的触控栏：AI 与 Dock 共存的终端面板</h2>
+<p>默认配置一共 <strong>11 个组件项</strong>，按「左、中、右」三段组织（直接对应仓库里的 <code>BarPilot/defaultPreset.json</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>v0.2.1 默认内容</th>
+<th>细节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>左侧</strong></td>
+<td>退出触控栏（<code>exitTouchbar</code>）、像素宠物（<code>pilotPet</code>）、天气（<code>weather</code>）</td>
+<td>宠物栏宽 <code>120pt</code>，留白足够小家伙来回溜达；天气接 Open-Meteo，<strong>不用去申请天气 API Key</strong>；可指定城市或用带缓存的 IP 粗定位，<strong>不需要系统定位权限</strong></td>
+</tr>
+<tr>
+<td><strong>中间</strong></td>
+<td>通用 AI 按钮（<code>翻译</code> / <code>润色</code> / <code>解释</code>）＋ <strong>Dock 应用栏</strong>（<code>dock</code>）</td>
+<td>把常驻/运行的 Dock 图标直接铺到 Touch Bar 上，弥补 Pock 停更后的空缺；如果你自己配置了 <code>matchAppId</code> 按 App 出现的专属按钮，两类中间组件同时可见时仍会自动画一条 <code>1pt × 16pt</code> 的细竖线分隔</td>
+</tr>
+<tr>
+<td><strong>右侧</strong></td>
+<td>键盘背光滑块（<code>keyboardBrightness</code>）、屏幕亮度滑块（<code>brightness</code>）、音量滑块（<code>volume</code>）、屏保键（<code>screenSaver</code>）</td>
+<td>亮度灯泡光芒随亮度实时变化，音量滑块按音量显示 1~3 道波纹；滑块改成了<strong>连续触发</strong>（<code>isContinuous = true</code>），手指拖着走数值实时跟手；音量拖到接近 0 会自动联动静音，拉起来又自动解除静音；屏保键图标是 <code>sparkles.tv</code>，一键启动 macOS 屏保</td>
+</tr>
+</tbody>
+</table>
+<p>关于老读者熟悉的几个按钮，交代一下去向，免得大家装完新包找不着：</p>
+<ul>
+<li><code>v0.2.1</code> 默认栏<strong>精简掉了 <code>总结</code>、<code>Commit Msg</code>、<code>解释报错</code>（原 VS Code 和终端里那几颗）、<code>静音键</code> 和 <code>锁屏键</code></strong>，同时把原来的 <code>解释代码</code> 泛化成了 <code>解释</code>——倒不是功能删了，而是默认栏空间有限，给 Dock 和键盘背光滑块让了位置。</li>
+<li>这些组件全都还在：自定编辑器里一共备了 <strong>45 种可拖拽组件</strong>（含 <code>mute</code> 静音键、<code>lockScreen</code> 锁屏键、<code>battery</code>、<code>cpu</code>、<code>bluetoothBattery</code> / <code>airpodsBattery</code> 蓝牙电量、<code>music</code>、<code>pomodoro</code>、<code>dnd</code> 勿扰等），<code>aiAction</code> 也照常支持 <code>matchAppId</code>（正则匹配前台 App 的 Bundle ID）和自定义提示词。</li>
+<li>想改布局按 <code>⌘K</code> 打开「自定触控栏编辑器」拖一拖就行；想改提示词或加 <code>matchAppId</code> 按钮，可以直接在编辑器窗口里点 <strong><code>Edit Preset File…</code></strong> 打开你的用户配置 <strong><code>~/Library/Application Support/BarPilot/items.json</code></strong>（不用去改 App 包里的 <code>defaultPreset.json</code> 模板），保存会自动备份原文件并触发重载，也可以按 <code>⌘R</code> 手动重新加载。</li>
+</ul>
+<p>基础的触控栏定制能力完整继承了 MTMR 的底子，菜单栏上的护目镜图标是总开关：</p>
+<ul>
+<li><strong>核心入口</strong>：偏好设置（<code>⌘,</code>）、自定触控栏编辑器（<code>⌘K</code>，实时预览布局）、重新加载配置（<code>⌘R</code>）。</li>
+<li><strong>快捷切换</strong>：「电子宠物 ▸」带像素预览图秒切物种、戴徽章、开关蓝牙标记、重置待机；「AI 配置 ▸」即时切换当前用的模型配置；「复制钩子 ▸」直接复制各类接入配置。</li>
+<li><strong>日常开关</strong>：开机启动、触控板触觉反馈、隐藏系统控制条（Control Strip）、当前 App 黑名单（比如打游戏时自动让位），以及中英文界面实时切换。</li>
+</ul>
+<h2 id="养在-touch-bar-上的六只像素宠物"><a class="markdownIt-Anchor" href="#养在-touch-bar-上的六只像素宠物"></a> 养在 Touch Bar 上的六只像素宠物</h2>
+<p>起名 BarPilot（领航员）不能只图好听，触控栏左侧常驻的这位小乘客才是真正的主角（<code>pilotPet</code>）。<code>v0.2.1</code> 把大部分火力都堆在了它身上。</p>
+<h3 id="六款纯代码绘制的-1616-像素角色"><a class="markdownIt-Anchor" href="#六款纯代码绘制的-1616-像素角色"></a> 六款纯代码绘制的 16×16 像素角色</h3>
+<p>全部用 CoreGraphics 按像素矩阵纯代码绘制，关闭抗锯齿插值（<code>interpolationQuality = .none</code>），放大后像素边缘锋利不糊：</p>
+<table>
+<thead>
+<tr>
+<th>物种</th>
+<th>配置 ID</th>
+<th>移动方式</th>
+<th>长相特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>飞行员猫</strong></td>
+<td><code>aviatorCat</code></td>
+<td>直立漫步</td>
+<td>经典护目镜＋皮质飞行帽，正牌「领航员」</td>
+</tr>
+<tr>
+<td><strong>像素柴犬</strong></td>
+<td><code>shiba</code></td>
+<td>四足小跑</td>
+<td>系着红领巾的四足柴犬</td>
+</tr>
+<tr>
+<td><strong>小企鹅</strong></td>
+<td><code>penguin</code></td>
+<td>左右摇摆</td>
+<td>冰蓝围巾配金色喙，一摇一摆</td>
+</tr>
+<tr>
+<td><strong>迷你机器人</strong></td>
+<td><code>miniBot</code></td>
+<td>轻快巡游</td>
+<td>发光面罩加胸口 LED，机械感十足</td>
+</tr>
+<tr>
+<td><strong>锦鲤</strong></td>
+<td><code>koi</code></td>
+<td><strong>持续游动</strong></td>
+<td>红白配色摆尾前进，自带 <code>±1.5pt</code> 水波起伏</td>
+</tr>
+<tr>
+<td><strong>老鹰</strong></td>
+<td><code>eagle</code></td>
+<td><strong>持续飞翔</strong></td>
+<td>白头苍鹰扇翅滑翔，走高空弧线起伏</td>
+</tr>
+</tbody>
+</table>
+<p>前四只会停下来踱步、歇一会儿，后两只则是真正「不落地」的选手——锦鲤一直在 Touch Bar 上游泳，老鹰一直在盘旋。</p>
+<p>动效上也刻意克制：帧率严格限制在 <strong><code>≤ 12 FPS</code></strong>（日常待机呼吸只有 2 FPS，走路和工作态 6 FPS，游动/飞翔 5 FPS），一旦息屏、锁屏、窗口遮挡或组件离屏，定时器直接停到 <strong><code>0 FPS</code></strong>。自嘲一下，Intel CPU 的发热量已经够让我当暖手宝了，真不能再让几只像素小猫在后台加班给散热添乱。</p>
+<h3 id="戳哪儿就去哪儿摸本体才给摸头"><a class="markdownIt-Anchor" href="#戳哪儿就去哪儿摸本体才给摸头"></a> 戳哪儿就去哪儿，摸本体才给摸头</h3>
+<p>以前的宠物只在自己那一小块地方随机走，现在待机状态下你会怎么摸它，是有讲究的：</p>
+<ul>
+<li><strong>点中它身体</strong>：触发「撸宠」，头顶冒粉色小爱心、配一次轻轻的触控板震动，持续约 1.5 秒后回到日常待机动作。</li>
+<li><strong>点它旁边的空地</strong>：它会朝着手指点的方向<strong>走、游或飞过去</strong>（自动转身朝向目标，按步移动直到到位再站定）。养了猫以后第一次体验到不用铲屎、指哪去哪的快乐。</li>
+</ul>
+<h3 id="像素小窝跟着天气下雨下雪但不偷偷联网"><a class="markdownIt-Anchor" href="#像素小窝跟着天气下雨下雪但不偷偷联网"></a> 像素小窝：跟着天气下雨下雪，但不偷偷联网</h3>
+<p><code>v0.2.1</code> 给闲置状态下的宠物窝加了一层像素背景（<code>WeatherSky</code>）：</p>
+<ul>
+<li><strong>直接复用天气组件的成果</strong>：只要天气组件在<strong>最近 1 小时内</strong>成功拉过天气，小窝就按那个结果画——晴天画一枚像素小太阳，多云画一朵小云，雨天有往下落的雨丝，雪天飘方块小雪花，夜晚则是深蓝紫底色配漫天不动的小星点。</li>
+<li><strong>没有近期天气也不慌</strong>：按本地时间兜底（<code>6:00–18:59</code> 算白天出太阳，其余算夜晚星空）。宠物背景本身<strong>绝不单独发网络请求</strong>，不会为了画两滴雨去偷偷叫醒 Wi-Fi 模块。</li>
+<li><strong>玩水彩蛋</strong>：如果你养的是锦鲤或小企鹅，小窝底部还会多画几道青蓝色水波纹，锦鲤那组波纹还会跟着帧周期缓缓漂动——在水里游和在地上走，待遇确实不一样。</li>
+</ul>
+<h3 id="零压力徽章养宠物最怕变成打卡上班"><a class="markdownIt-Anchor" href="#零压力徽章养宠物最怕变成打卡上班"></a> 零压力徽章：养宠物最怕变成打卡上班</h3>
+<p>我还专门给收集癖加了一套<strong>没有 KPI 的配饰系统</strong>（代码里的 <code>PetCollection</code> / <code>PetAccessory</code>）：</p>
+<ul>
+<li><strong>爱心徽章</strong>（粉色像素小心心）：<strong>第一次摸宠物</strong>（点中它本体）就解锁；</li>
+<li><strong>飞行星章</strong>（金色十字星光标）：**第一次有真实上报的任务从运行/等待状态成功完成（<code>done</code>）**就解锁——在偏好设置里点「预览状态」刷出来的 <code>done</code> 不算数，必须真干活才发奖章；</li>
+<li><strong>佩戴与取下</strong>：都在<strong>菜单栏护目镜图标 → 电子宠物 → 配饰</strong>里切换（<code>不戴配饰</code> / <code>爱心徽章</code> / <code>飞行星章</code>），佩戴后小徽章画在宠物脑袋旁边；解锁记录存在 <code>UserDefaults</code> 里，重启 App 不会丢。</li>
+</ul>
+<p>没有饥饿值，不用每天签到喂食，出差两周不开机回来它也不会离家出走。忙起来连自己饭都忘了吃的人，不配养需要定时投喂的电子宠物。</p>
+<h3 id="蓝牙耳机小标记一眼知道声音去哪了"><a class="markdownIt-Anchor" href="#蓝牙耳机小标记一眼知道声音去哪了"></a> 蓝牙耳机小标记：一眼知道声音去哪了</h3>
+<p>菜单栏「电子宠物 ▸」里还多了个开关：<strong>「显示蓝牙音频输出」</strong>。打开后，当你的 Mac 默认音频输出切到蓝牙耳机/音箱时，闲置漫游的宠物右侧会冒出一个 <code>headphones</code> 小耳机图标。</p>
+<p>它是怎么做到「不占资源又不扰民」的：</p>
+<ul>
+<li>直接订阅 CoreAudio 系统默认输出路由变化（<code>kAudioObjectSystemObject</code> 的路由属性监听），看输出设备传输类型是不是蓝牙（经典蓝牙或 BLE）——<strong>不需要装任何音频插件，也不要求额外权限</strong>；</li>
+<li>只在宠物<strong>待机漫游</strong>时出现，有任务在跑的时候自动让位；而且栖息地宽度会<strong>自动给图标让出位置</strong>，宠物走到最右边也不会一头撞上耳机；</li>
+<li><strong>不检测播放状态、不读耳机电量、不检测你有没有戴在耳朵上</strong>——纯粹就是个「声音现在走蓝牙」的路由提示。如果你还想看 AirPods 具体剩多少电，去自定编辑器里加独立的 <code>airpodsBattery</code> 组件就行。</li>
+</ul>
+<h3 id="后台有任务时多任务角标-横滑切换与专属收工彩蛋"><a class="markdownIt-Anchor" href="#后台有任务时多任务角标-横滑切换与专属收工彩蛋"></a> 后台有任务时：多任务角标、横滑切换与专属收工彩蛋</h3>
+<p>宠物也不只是个花瓶。后台通过 Status Bus 上报任务时，它会切到状态动画：<code>working</code>（忙碌敲键盘）、<code>waiting</code>（亮黄色 <code>!</code> 等待确认）、<code>done</code>（专属收工庆祝）、<code>error</code>（冒烟加红色 <code>!</code>），旁边带一行简短状态文字。点一下宠物，它会帮你把窗口切回<strong>当前正在看的那个任务</strong>对应的 App（万一那个 App 没在运行，还会尝试直接启动它）。</p>
+<p><code>v0.2.1</code> 针对「同时跑好几个 Agent / 编译」把交互理顺了：</p>
+<ul>
+<li><strong>多个任务显示数量角标、左右滑切换</strong>：当活跃的未完结任务超过 1 个时，宠物栏右侧会显示一个数字角标（正在庆祝的 <code>done</code> 不占这个位置）。<strong>在宠物身上左右横滑</strong>（横向滑动位移超过 <code>12pt</code>）就能在几个任务之间循环切换，再也不用被「优先级最高的任务」焊死在屏幕上；点按则精准跳回<strong>你当前查看的这一个任务</strong>的应用。</li>
+<li><strong>每只动物有自己的收工彩蛋</strong>：<code>done</code> 状态不再是通用星星模板——<strong>飞行员猫会把护目镜推到额头上冒星星</strong>，<strong>柴犬开心跃起</strong>，<strong>小企鹅原地转圈</strong>，<strong>迷你机器人面罩旁亮起确认标记</strong>，<strong>锦鲤猛地跃出水面带起一圈水花涟漪</strong>，<strong>老鹰展翅爬升</strong>。收工动画持续默认 <code>4 秒</code>（<code>doneTTL</code>）。</li>
+<li><strong>不打断你当前看的任务</strong>：如果宠物正在盯着 A 任务的状态，后台的 B 任务完成了，<strong>不会把宠物画面硬切到 B 的庆祝动画</strong>，而是让组件边框短暂闪烁几下绿色庆祝光效（约 <code>1.5 秒</code>）提醒你一声，等你滑过去看或者自己收尾。</li>
+</ul>
+<p>偏好设置里的 <code>$ pets</code> 页面依然可以直接切换物种，点 <code>idle</code> / <code>working</code> / <code>waiting</code> / <code>done</code> / <code>error</code> 五个按钮实时预览对应状态（<code>done</code> 预览只看动画、不发飞行星章）：</p>
+<center>
+    <img src="/img/BarPilot/preferences-pets.png" width="780" alt="BarPilot 电子宠物偏好设置与五态实时预览">
+</center>
+<h2 id="一键-ai-动作选中即问不碰你的剪贴板"><a class="markdownIt-Anchor" href="#一键-ai-动作选中即问不碰你的剪贴板"></a> 一键 AI 动作：选中即问，不碰你的剪贴板</h2>
+<p>Touch Bar 正中间的 <code>aiAction</code> 按钮是我日常使用频率最高的一块。</p>
+<h3 id="预置按钮润色-悄悄变成了prompt-改造器"><a class="markdownIt-Anchor" href="#预置按钮润色-悄悄变成了prompt-改造器"></a> 预置按钮：<code>润色</code> 悄悄变成了「Prompt 改造器」</h3>
+<p><code>v0.2.1</code> 默认栏放了三个通用 AI 按钮，提示词都是我按自己真实使用场景调过的，<strong>注意第二个已经不是传统意义上的润色文字了</strong>：</p>
+<ul>
+<li><strong><code>翻译</code></strong>（地球图标）：中英互译（中文译成英文、其他语言译成简体中文），只输出译文，不说客套话。</li>
+<li><strong><code>润色</code></strong>（魔棒图标，<strong>重点改动</strong>）：名字还叫润色，但提示词已经改成了**「把口语化草稿改写成清晰、结构化的 AI 指令（Prompt）」**：
+<ul>
+<li>只输出改写后的指令本身，<strong>绝不顺手替你执行它</strong>，也不加任何解释或前缀；</li>
+<li>保持原意和所有约束，不编造原文没有的事实、路径、参数或技术方案；</li>
+<li><strong>保留代码、路径、URL、变量名和指定文案原样</strong>，语言与原稿一致；</li>
+<li>删掉口语废话和重复，把多个诉求拆成编号列表，明确交付物和格式；</li>
+<li>原稿本来就很清楚或很短时只做轻度顺句，不强行扩写；如果缺了关键信息，会在末尾单列一行 <strong><code>待确认：</code></strong>。</li>
+<li>我自己往 Agent 对话框里丢话经常很随意，先用它过一遍再发出去，返工率明显低很多。<strong>如果你想要的是「把中文文章润色得更优美」，直接在 <code>items.json</code> 里把这个按钮的 <code>prompt</code> 换掉就行。</strong></li>
+</ul>
+</li>
+<li><strong><code>解释</code></strong>（代码符号图标）：不再只限定解释代码，代码、报错信息、日志等各种内容都可以选中丢给它，用简洁中文讲明白。</li>
+</ul>
+<p>想找回按 App 自动出现的专属按钮？比如给 VS Code 加一个 <code>Commit Msg</code>，只需往 <code>items.json</code> 数组里加一段（支持正则匹配 Bundle ID）：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;aiAction&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;title&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Commit Msg&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;prompt&quot;</span><span class="punctuation">:</span> <span class="string">&quot;根据以下 git diff 或改动说明生成简洁的 Conventional Commits 提交信息（仅输出提交信息）：&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;icon&quot;</span><span class="punctuation">:</span> <span class="string">&quot;arrow.triangle.branch&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;matchAppId&quot;</span><span class="punctuation">:</span> <span class="string">&quot;^com\\.microsoft\\.VSCode$&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;align&quot;</span><span class="punctuation">:</span> <span class="string">&quot;center&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;width&quot;</span><span class="punctuation">:</span> <span class="number">90</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<p>保存后切到 VS Code，中间就会多出这颗按钮（旁边自动带分隔线），切回浏览器它又自动让位，非常干净。</p>
+<h3 id="输入读取只读不乱动我的剪贴板"><a class="markdownIt-Anchor" href="#输入读取只读不乱动我的剪贴板"></a> 输入读取：只读，不乱动我的剪贴板</h3>
+<p>这一个小细节我自己用得很爽：</p>
+<ul>
+<li><strong>优先走辅助功能（Accessibility）只读接口</strong>拿选中的文本和它在屏幕上的坐标，<strong>绝不模拟 <code>⌘C</code></strong>。所以不会把我剪贴板里刚复制好的代码片段顶掉，也不会触发目标 App 奇怪的复制事件；只有没选文字、走剪贴板兜底时，才读取纯文本剪贴板内容。</li>
+<li><strong>密码管理器直接拉黑</strong>：内置了 <code>SensitiveAppGuard</code>，遇到 1Password、Bitwarden、KeePassXC、macOS 自带的「密码 / 钥匙串访问」、LastPass、Dashlane 这类密码管理工具时自动拦截，敏感信息不会往外发。</li>
+</ul>
+<h3 id="模型与-keybyok存进钥匙串"><a class="markdownIt-Anchor" href="#模型与-keybyok存进钥匙串"></a> 模型与 Key：BYOK，存进钥匙串</h3>
+<p>BarPilot 的 AI 是自带 Key 模式，内置了 <strong>OpenAI</strong>、<strong>DeepSeek</strong>、<strong>Ollama（本地）</strong> 和 <strong>自定义 OpenAI 兼容接口</strong>模板（Profiles）：</p>
+<ul>
+<li>Profile 名称、模型 ID、Base URL、System Prompt 都能自己填；接本地 Ollama 或 <code>localhost</code> / <code>127.0.0.1</code> 接口时不用填 Key 也能直接用。</li>
+<li>每个 Profile 的 API Key <strong>只存放在 macOS 钥匙串</strong>里（服务名 <code>com.coldwave96.BarPilot.ai</code>），打开设置页面时只检查「这个 Key 存没存过」的元数据——<strong>不会每次打开偏好设置就弹出一串要求输入开机密码的授权框</strong>。存没存好、连不连得通，点一下「测试连接」就知道。</li>
+</ul>
+<center>
+    <img src="/img/BarPilot/preferences-ai.png" width="640" alt="BarPilot AI Profile 配置与悬浮窗弹出位置设置">
+</center>
+<h3 id="结果展示选区旁边的终端小窗"><a class="markdownIt-Anchor" href="#结果展示选区旁边的终端小窗"></a> 结果展示：选区旁边的终端小窗</h3>
+<p>点下 Touch Bar 上的按钮后，结果不会塞进那条只有 30pt 高的窄条里硬挤，而是弹出一个终端风格的小悬浮窗：</p>
+<ul>
+<li><strong>位置聪明</strong>：默认弹在<strong>选中文字的正下方</strong>，靠近屏幕边缘时自动翻转方向防止跑出屏幕；如果是剪贴板兜底触发，就回退到鼠标指针附近。偏好设置里有 3×2 网格可以选 6 种固定位置（选中文本下方 / 上方 / 鼠标附近 / 右下角 / 右上角 / 屏幕居中）。</li>
+<li><strong>流式渲染</strong>：支持流式输出和思考模型的 <code>Thinking…</code> 中间态；正文用终端风等宽字体渲染 Markdown，标题、加粗、列表、行内代码高亮都有，读代码解释很舒服。</li>
+<li><strong>收尾干净</strong>：底部有一排明确的操作按钮（<code>Stop</code> / <code>Retry</code> / <code>Copy</code> / <code>Close</code>）和快捷键提示，生成中点 <strong>停止（Stop）会保留已经生成出来的半截内容</strong>，不会一按就清空白跑；<strong>重试（Retry）</strong> 随时重跑；按 <code>Enter</code>（或点 Copy）复制原始 Markdown 文本，按 <code>Esc</code> 关闭窗口，<strong>关闭后自动把焦点还给刚才正在用的 App</strong>。</li>
+</ul>
+<p>坦白说一句，BarPilot 目前只负责把结果给你看清楚、复制走，<strong>不会自动把结果替换回原文</strong>。复制之后那一下 <code>⌘V</code> 我留给了手动——既省得误改稿子，也给手指保留一点运动量。</p>
+<center>
+    <img src="/img/BarPilot/ai-floating-panel.png" width="680" alt="BarPilot AI 解释代码的终端风 Markdown 悬浮窗">
+</center>
+<h2 id="status-bus-与钩子让宠物替我盯着-agent-干活"><a class="markdownIt-Anchor" href="#status-bus-与钩子让宠物替我盯着-agent-干活"></a> Status Bus 与钩子：让宠物替我盯着 Agent 干活</h2>
+<p>如果说 AI 按钮解决的是「主动问 AI」，那这部分解决的就是「AI 在背后干活时别把我忘了」。</p>
+<p>想象这个画面：终端里 Claude Code 正在改代码，我切到 Safari 看文档。两分钟后它要执行一条需要确认的命令——Touch Bar 左侧那只猫头顶亮起黄色的 <code>!</code>，旁边挂着简短提示文字。我手指往下一点宠物，它直接帮我切回那个终端窗口。确认完再继续干活，全程不用在屏幕上来回翻窗口找它跑到哪一步了。</p>
+<h3 id="背后的原理一条本地-unix-socket-多源任务队列"><a class="markdownIt-Anchor" href="#背后的原理一条本地-unix-socket-多源任务队列"></a> 背后的原理：一条本地 Unix Socket + 多源任务队列</h3>
+<p>BarPilot 在本机监听一个 Unix Domain Socket：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">~/Library/Application Support/BarPilot/barpilot.sock</span><br></pre></td></tr></table></figure>
+<p>Socket 权限设为 <code>0600</code>（只有当前用户自己能读写），接收单行 JSON 消息，<strong>所有状态通信只留在本机，不往任何服务器发送</strong>。</p>
+<p><code>v0.2.1</code> 里 <code>StatusBusStore</code> 内部从「单一状态槽」重构成了<strong>按优先级排好序的任务队列</strong>，排序规则依然是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">waiting &gt; error &gt; working &gt; done &gt; idle</span><br></pre></td></tr></table></figure>
+<p>把 <code>waiting</code> 排在第一位是我特意设计的：十个任务都在跑不要紧，<strong>默认最该被顶到最前面的是「卡住了、正等我拍板」的那一个</strong>。同优先级按上报先后排序；每个来源（<code>source</code>）独立记状态、互不覆盖，队列上限 64 个来源（满了会先淘汰优先级最低的旧条目）。而 <code>done</code> 默认只停留 4 秒（庆祝完自动退场），不会一直在那占着位置。</p>
+<h3 id="内置钩子支持-zsh以及三家主流-coding-agent"><a class="markdownIt-Anchor" href="#内置钩子支持-zsh以及三家主流-coding-agent"></a> 内置钩子：支持 zsh，以及三家主流 Coding Agent</h3>
+<p>不用自己研究 Socket 协议，菜单栏「复制钩子 ▸」和偏好设置的 <code>$ hooks</code> 页面已经把配置准备好了，点「复制」时会自动把脚本同步到 <code>~/Library/Application Support/BarPilot/hooks/</code> 并加好可执行权限：</p>
+<ol>
+<li><strong><code>zsh</code> 钩子（<code>barpilot-zsh.zsh</code>）</strong>：往 <code>~/.zshrc</code> 加一行 <code>source</code> 并重开终端即可。它用 zsh 原生的 <code>preexec</code> / <code>precmd</code> / <code>zshexit</code> 钩子盯执行时间长的命令，默认跑过 <strong>5 秒</strong>才上报（可用 <code>BARPILOT_ZSH_THRESHOLD</code> 改阈值）。<code>v0.2.1</code> 把这个脚本打磨得很细：
+<ul>
+<li><strong>不乱报交互式程序</strong>：默认忽略 <code>vim/nvim/nano/less/man/top/htop/ssh/tmux/claude/codex/agy</code> 这类交互命令（可用 <code>BARPILOT_ZSH_IGNORE</code> 正则自己增删），不会开个编辑器就给我报 <code>working</code>；</li>
+<li><strong>取消命令不庆祝</strong>：<code>Ctrl+C</code> 中断命令（退出码 <code>130</code> 等信号中断码）发送的是 <code>idle</code> 清场，而不是 <code>done</code>——被取消的任务不配冒星星庆祝，直接安静退场；其他非零退出码才报 <code>error</code>（标签带上退出码，10 秒后自动消退）；</li>
+<li><strong>双保险防「幽灵任务」</strong>：以前最烦编译到一半直接关了终端标签页，宠物就永远卡在 <code>working</code> 转圈。现在 <code>zshexit</code> 会主动清理本终端任务；而且 <code>zsh</code> 上报的 <code>source</code> 自带当前 shell 的 PID（格式 <code>zsh-&lt;PID&gt;</code>），BarPilot 收到后会直接<strong>监听这个进程的退出事件（<code>DispatchSource.makeProcessSource</code>）</strong>——哪怕状态消息漏发了，只要终端 shell 进程一退出，BarPilot 自己就会把它的 <code>working</code> 状态清掉。对经常随手关窗口的人来说极其省心。</li>
+</ul>
+</li>
+<li><strong>统一 <code>agent-hook.sh</code> 适配脚本</strong>：一个脚本同时支持 <strong>Claude Code</strong>（<code>~/.claude/settings.json</code>）、<strong>OpenAI Codex CLI</strong>（<code>~/.codex/hooks.json</code> 及 <code>config.toml</code> 的 <code>notify</code>）和 <strong>Antigravity</strong>（<code>~/.gemini/config/hooks.json</code> 或 <code>.agents/hooks.json</code>）。
+<ul>
+<li>三者各自使用独立的 <code>source</code>（<code>claude-code</code> / <code>codex</code> / <code>antigravity</code>），同时跑两个不同的 Agent 也不会互相覆盖状态。</li>
+<li>状态映射已经按各家的钩子事件接好了：比如 Claude Code 的 <code>Notification</code> / <code>PermissionRequest</code> 和 Codex 的 <code>approval-requested</code> 会触发 <strong><code>waiting</code></strong>；提交任务和调用工具触发 <strong><code>working</code></strong>（旁边标签直接显示正在调用的工具名）；任务正常结束触发 <strong><code>done</code></strong>。终端 App 也会自动识别（支持 iTerm2、macOS 终端、VS Code、Warp、WezTerm、Ghostty），点宠物就能准确跳回去。</li>
+<li>脚本里有两个防御性细节：一是<strong>永远以退出码 0 退出</strong>，哪怕 BarPilot 没开，钩子也绝不会把 AI Agent 卡死或打断；二是对于要求严格 stdout 格式的 Antigravity，即使 BarPilot 没在运行也会固定输出合法的 protojson（<code>&#123;&#125;</code>），不给对方解析器添堵。</li>
+</ul>
+</li>
+</ol>
+<center>
+    <img src="/img/BarPilot/preferences-hooks.png" width="650" alt="BarPilot Status Bus 路径、zsh 钩子与 AI Agent 钩子配置">
+</center>
+<h3 id="想自己接别的任务也很简单"><a class="markdownIt-Anchor" href="#想自己接别的任务也很简单"></a> 想自己接别的任务也很简单</h3>
+<p>协议就是一行 JSON，CI 脚本、构建脚本或者任何命令行程序都能直接往 Socket 里写：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span><span class="attr">&quot;state&quot;</span><span class="punctuation">:</span><span class="string">&quot;working&quot;</span><span class="punctuation">,</span><span class="attr">&quot;label&quot;</span><span class="punctuation">:</span><span class="string">&quot;Building&quot;</span><span class="punctuation">,</span><span class="attr">&quot;app&quot;</span><span class="punctuation">:</span><span class="string">&quot;com.microsoft.VSCode&quot;</span><span class="punctuation">,</span><span class="attr">&quot;ttl&quot;</span><span class="punctuation">:</span><span class="number">120</span><span class="punctuation">,</span><span class="attr">&quot;source&quot;</span><span class="punctuation">:</span><span class="string">&quot;ci-build&quot;</span><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<p>其中 <code>state</code> 必填（<code>idle</code> / <code>working</code> / <code>waiting</code> / <code>done</code> / <code>error</code>），其余字段都可省：<code>label</code> 是宠物旁边的小字，<code>app</code> 是点宠物后要激活的目标 App Bundle ID，<code>ttl</code> 是状态过期秒数（不传时 <code>done</code> 默认 4 秒），<code>source</code> 用来区分并发任务。</p>
+<p>仓库 <code>scripts/</code> 目录里还放了两个现成的小脚本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 手动推一条状态给 Touch Bar</span></span><br><span class="line">./scripts/bp-notify.sh working <span class="string">&quot;Compiling&quot;</span> <span class="string">&quot;com.googlecode.iterm2&quot;</span> 120 my-build</span><br><span class="line"></span><br><span class="line"><span class="comment"># 包裹任意命令：运行时报 working，结束后按退出码报 done / error</span></span><br><span class="line">./scripts/bp-wrap.sh xcodebuild <span class="built_in">test</span></span><br></pre></td></tr></table></figure>
+<p>第二条对我这种懒人特别实用，在原有命令前面套一层 <code>bp-wrap.sh</code>，编译结束宠物就开始庆祝，编译炸了它就冒烟，不用改任何构建配置。</p>
+<h2 id="怎么装上试试"><a class="markdownIt-Anchor" href="#怎么装上试试"></a> 怎么装上试试</h2>
+<p>BarPilot 支持 <strong>macOS 12+</strong>，提供同时包含 Intel <code>x86_64</code> 和 Apple Silicon <code>arm64</code> 的 Universal 包。有 Touch Bar 的 MacBook Pro 都能跑（没有 Touch Bar 的苹果芯片 Mac 跑起来当然也没啥意义，画面不会出现在屏幕上）。</p>
+<h3 id="方式一下载-dmg"><a class="markdownIt-Anchor" href="#方式一下载-dmg"></a> 方式一：下载 DMG</h3>
+<p>前往 <a target="_blank" rel="noopener" href="https://github.com/Coldwave96/BarPilot/releases">GitHub Releases</a> 下载最新版本的 <code>BarPilot-&lt;version&gt;-universal.dmg</code>（也有单独的 <code>.zip</code> 包），把 <code>BarPilot.app</code> 拖进 <code>/Applications</code>。</p>
+<p>项目配好了 <strong>Release 自动发布流水线</strong>，仓库里只保留 <code>Release</code> 这一个 GitHub Actions 工作流（日常编译和单元测试在本地完成，不再单独跑 <code>Build and test</code>）。推送版本标签（如 <code>git tag v0.2.1 &amp;&amp; git push origin v0.2.1</code>）或手动触发 <code>Release</code> 工作流后，会按下面的顺序执行：</p>
+<ol>
+<li><strong>先校验版本一致性</strong>：标签里的版本号必须与 <code>BarPilot/Info.plist</code> 的 <code>CFBundleShortVersionString</code> 完全一致（<code>v0.2.1</code> 对应 <code>0.2.1</code>），不一致几秒内直接报错退出，不白跑后面的测试和编译。</li>
+<li><strong>图标目录检查 + 单元测试</strong>：都通过后再进入正式构建。</li>
+<li><strong>打包并发布</strong>：构建 Universal（<code>arm64</code> + <code>x86_64</code>）包并校验双架构，打出 DMG、ZIP 并生成 <strong><code>SHA256SUMS.txt</code></strong> 哈希校验文件上传到 Releases。下载后可以用 <code>shasum -a 256 -c SHA256SUMS.txt</code> 核对文件完整性。</li>
+</ol>
+<p>需要说明一下：目前的构建是 <strong>ad-hoc 自签名</strong>的，没有走苹果开发者证书公证。如果拖进去后 macOS 弹窗提示无法打开或来自身份不明的开发者，在终端执行一次下面这行命令清掉隔离属性即可：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">xattr -dr com.apple.quarantine /Applications/BarPilot.app</span><br></pre></td></tr></table></figure>
+<h3 id="方式二本地编译安装"><a class="markdownIt-Anchor" href="#方式二本地编译安装"></a> 方式二：本地编译安装</h3>
+<p>手边有 Xcode 的话，我更建议自己编译一份，干净透明：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/Coldwave96/BarPilot.git</span><br><span class="line"><span class="built_in">cd</span> BarPilot</span><br><span class="line"></span><br><span class="line"><span class="comment"># Release 编译、签名校验并安装启动到 /Applications/BarPilot.app</span></span><br><span class="line">./scripts/install.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 日常改代码时用 Debug 编译并运行</span></span><br><span class="line">./scripts/dev.sh</span><br></pre></td></tr></table></figure>
+<p>一个小建议：按 README 里的做法，在钥匙串里建一个名为 <code>LocalDevCert</code> 的本地自签名证书供脚本签名用。macOS 判断「还是不是原来那个 App」看的是签名身份，用稳定的本地证书签，之后每次改代码重编译，<strong>辅助功能权限和钥匙串里的 API Key 访问授权都不会失效</strong>；否则每次编译完都要去系统设置里把权限关了重开，很磨人。</p>
+<h3 id="第一次打开的-4-步上手"><a class="markdownIt-Anchor" href="#第一次打开的-4-步上手"></a> 第一次打开的 4 步上手</h3>
+<ol>
+<li><strong>授予辅助功能权限</strong>：首次启动按系统提示允许，AI 动作需要用它只读取选中文本和屏幕位置。</li>
+<li><strong>配好 AI 模型</strong>：打开偏好设置（<code>⌘,</code>）里的 <code>$ ai</code>，选 OpenAI / DeepSeek / Ollama / 自定义模板，填 Key 存进钥匙串（或本地 Ollama 直接留空），点「测试连接」确认通了再保存。</li>
+<li><strong>接上终端和 Agent</strong>：去菜单栏护目镜图标 →「复制钩子 ▸」，或者在 <code>$ hooks</code> 页面复制 zsh 配置行和对应 Agent 的 JSON 块，合并到 <code>~/.zshrc</code>、<code>~/.claude/settings.json</code> 等对应文件里。复制时脚本已经自动就位了。</li>
+<li><strong>挑一只顺眼的宠物</strong>：菜单栏 →「电子宠物 ▸」里挨个看看像素预览，喜欢安静换柴犬，喜欢一直动的选锦鲤或老鹰；摸它一下解锁爱心徽章，戴上蓝牙耳机去「电子宠物 → 显示蓝牙音频输出」把耳机小图标点亮。</li>
+</ol>
+<p>另外，项目里目前共有 <strong>107 个单元测试方法</strong>（<code>BarPilotTests/</code> 目录下实测统计），覆盖宠物漫游状态机与徽章解锁、AI 客户端与流式解析、钥匙串存取、StatusBus 多源仲裁与进程退出清理、音量/滑块联动、预设文档解析、本地化与图标库。想自己跑一遍的话（与 <code>Release</code> 工作流一致的免签名跑法）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">xcodebuild <span class="built_in">test</span> -project BarPilot.xcodeproj -scheme BarPilot -configuration Debug \</span><br><span class="line">  -destination <span class="string">&quot;platform=macOS&quot;</span> CODE_SIGN_IDENTITY=<span class="string">&quot;&quot;</span> DEVELOPMENT_TEAM=<span class="string">&quot;&quot;</span></span><br></pre></td></tr></table></figure>
+<h2 id="写在最后"><a class="markdownIt-Anchor" href="#写在最后"></a> 写在最后</h2>
+<p>把这台 2019 款 16 英寸 MacBook Pro 放到 2026 年来看，它确实毛病不少：负载稍高一点风扇就急着表态，夏天摸掌托得留神，出个门包里永远要多塞一块扩展坞，连系统大版本的尽头都已经能望见。苹果当年在这条细窄的玻璃条上押过一次激进的注，后来又亲手把它收了回去。</p>
+<p>可我还是挺喜欢它身上那股「承上启下」的劲儿——实体 <code>Esc</code> 键和 Touch Bar 并排待在那儿，像两个时代暂时握手言和。</p>
+<p>现在每次低头，看到护目镜小猫在像素小窝里溜达、窗外落雨它的窝里也跟着飘雨丝；选中一段语无伦次的需求草稿点一下「润色」，它就帮我拆成条理清楚的 Prompt；远处 Agent 跑完了，小家伙推起护目镜撒花庆祝、顺手给我别上一颗星章；戴上蓝牙耳机，旁边再安安静静亮起一个小耳机标——这时候我会觉得，这条被时代抛弃的 Touch Bar，好像真的被养活了。</p>
+<p>苹果不陪这块试验田玩了，那我就自己种点菜、养几只像素小动物，挺好。反正机器闲着也会发热，不如把这点热量用来养宠物。</p>
+<p>如果你手里也有一台舍不得换的 Touch Bar MacBook，欢迎去 <a target="_blank" rel="noopener" href="https://github.com/Coldwave96/BarPilot">GitHub</a> 下载源码或 DMG 玩玩，提 issue 或者交流布局灵感都很欢迎。</p>
+</div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="mailto:undefined">ColdSnap</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://coldwave96.github.io/2026/12/29/BarPilot/">https://coldwave96.github.io/2026/12/29/BarPilot/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://coldwave96.github.io">ColdSnap の Blog</a>！</span></div></div><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI/">AI</a><a class="post-meta__tags" href="/tags/macOS/">macOS</a><a class="post-meta__tags" href="/tags/TouchBar/">TouchBar</a><a class="post-meta__tags" href="/tags/%E5%BC%80%E6%BA%90/">开源</a></div><nav id="pagination"><div class="next-post pull-right"><a href="/2026/12/24/VibeGlossary/"><span>VibeGlossary：把技术黑话讲成人话</span><i class="fa fa-chevron-right"></i></a></div></nav><div class="giscus"></div><script src="https://giscus.app/client.js" data-repo="Coldwave96/Coldwave96.github.io" data-repo-id="R_kgDOGUJtdA" data-category="General" data-category-id="DIC_kwDOGUJtdM4DOrHz" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous" async></script></div></div><footer class="footer-bg" style="background-image: url(/img/background.jpg)"><div class="layout" id="footer"><div class="copyright">&copy;2019 - 2026 By ColdSnap</div><div class="framework-info"><span>驱动 - </span><a target="_blank" rel="noopener" href="http://hexo.io"><span>Hexo</span></a><span class="footer-separator">|</span><span>主题 - </span><a target="_blank" rel="noopener" href="https://github.com/Molunerfinn/hexo-theme-melody"><span>Melody</span></a></div><div class="footer_custom_text">hitokoto</div><div class="icp"><a><span>Welcome to my world ^.^</span></a></div><div class="busuanzi"><script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><span id="busuanzi_container_page_pv"><i class="fa fa-file"></i><span id="busuanzi_value_page_pv"></span><span></span></span></div></div></footer><i class="fa fa-arrow-up" id="go-up" aria-hidden="true"></i><script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-animate@1.5.2/velocity.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-ui-pack@1.2.2/velocity.ui.min.js"></script><script src="/js/utils.js?version=1.8.2"></script><script src="/js/fancybox.js?version=1.8.2"></script><script src="/js/sidebar.js?version=1.8.2"></script><script src="/js/copy.js?version=1.8.2"></script><script src="/js/fireworks.js?version=1.8.2"></script><script src="/js/transition.js?version=1.8.2"></script><script src="/js/scroll.js?version=1.8.2"></script><script src="/js/head.js?version=1.8.2"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex-copytex@1.0.2/dist/katex-copytex.min.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex-copytex@1.0.2/dist/katex-copytex.min.css"><script src="/js/katex.js"></script><script src="/js/search/local-search.js"></script><script>if(/Android|webOS|iPhone|iPod|iPad|BlackBerry/i.test(navigator.userAgent)) {
+  $('#nav').addClass('is-mobile')
+  $('footer').addClass('is-mobile')
+  $('#top-container').addClass('is-mobile')
+}</script><div class="search-dialog" id="local-search"><div class="search-dialog__title" id="local-search-title">本地搜索</div><div id="local-input-panel"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章"></div></div></div><hr><div id="local-search-results"><div id="local-hits"></div><div id="local-stats"><div class="local-search-stats__hr" id="hr"><span>由</span> <a target="_blank" rel="noopener" href="https://github.com/wzpan/hexo-generator-search" style="color:#49B1F5;">hexo-generator-search</a>
+ <span>提供支持</span></div></div></div><span class="search-close-button"><i class="fa fa-times"></i></span></div><div class="search-mask"></div></body></html>
